@@ -236,8 +236,7 @@ export default function ContactForm() {
 
   return (
     <section
-      id="quote"
-      className="mx-auto my-6 w-full max-w-4xl px-4 sm:px-6"
+      id="quote" className="scroll-mt-40 mx-auto my-6 w-full max-w-4xl px-4 sm:px-6"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       {SHOW_PROMO_TIMER && <PromoTimer />}
@@ -285,7 +284,7 @@ export default function ContactForm() {
         ) : (
           <>
             <h2 className="mb-6 text-center text-2xl font-bold text-gray-800 sm:text-3xl">
-              Start your easy move today!
+              Request a move
             </h2>
 
             <form
@@ -303,7 +302,8 @@ export default function ContactForm() {
                 <input
                   type="text"
                   name="fullName"
-                  placeholder="Full Name"
+                  placeholder="Name"
+                  aria-label="Name"
                   required
                   value={s.fullName}
                   onChange={handleChange}
@@ -471,9 +471,9 @@ export default function ContactForm() {
               <button
                 type="submit"
                 disabled={s.submitting}
-                className="md:col-span-2 rounded-xl bg-blue-600 py-4 text-base font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-70"
+                className="md:col-span-2 rounded-xl bg-blue-600 py-4 motion-safe:transition motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-[1.025] hover:shadow-lg motion-safe:active:scale-[0.98] text-base font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-70"
               >
-                {s.submitting ? "Sending..." : "Get Free Quote"}
+                {s.submitting ? "Sending..." : "Request a Move"}
               </button>
             </form>
           </>
