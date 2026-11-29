@@ -332,7 +332,7 @@ export default function ContactForm() {
                 <input
                   type="tel"
                   name="phoneNumber"
-                  placeholder="(407) 557-9119"
+                  placeholder="Your phone number"
                   value={s.phoneNumber}
                   onChange={handleChange}
                   inputMode="tel"
