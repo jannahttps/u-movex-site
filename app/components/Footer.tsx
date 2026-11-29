@@ -5,7 +5,7 @@ import { Star } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-900 py-12 text-white">
+    <footer id="contacts" className="scroll-mt-40 bg-gray-900 py-12 pb-28 text-white lg:pb-12">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-10 grid gap-10 md:grid-cols-3">
 

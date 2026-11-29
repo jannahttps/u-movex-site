@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 export default function VideoCarousel() {
   const [currentVideo, setCurrentVideo] = useState(0);
@@ -49,8 +50,8 @@ export default function VideoCarousel() {
   };
 
   return (
-    <div className="flex flex-col items-center">
-      <div className="relative">
+    <div className="flex w-full max-w-96 flex-col items-center px-4 sm:px-0">
+      <div className="relative w-full">
         <video
           key={videos[currentVideo].src}
           ref={videoRef}
@@ -60,36 +61,38 @@ export default function VideoCarousel() {
           playsInline
           muted
           preload="metadata"
-          poster="/preview.jpg"
+          poster="/umovex-hero.jpg"
           onPlay={handlePlay}
-          className="w-96 h-[640px] rounded-2xl shadow-2xl border-4 border-white/20 object-cover"
+          className="aspect-[3/5] w-full max-w-96 rounded-2xl shadow-2xl border-4 border-white/20 object-cover"
         >
-          Ваш браузер не поддерживает видео.
+          Your browser does not support video.
         </video>
 
         {autoplayFailed && (
           <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center bg-black/40 text-white text-sm font-medium pointer-events-none rounded-2xl">
-            Нажмите ▶ для воспроизведения
+            Press play to watch
           </div>
         )}
 
         {/* Кнопка назад */}
         <div className="absolute -left-4 top-1/2 transform -translate-y-1/2">
           <button 
+            aria-label="Previous video"
             onClick={() => setCurrentVideo(currentVideo > 0 ? currentVideo - 1 : videos.length - 1)}
             className="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center hover:bg-white transition-colors cursor-pointer shadow-lg"
           >
-            <i className="ri-arrow-left-s-line text-xl text-gray-800"></i>
+            <ChevronLeft size={22} aria-hidden="true" />
           </button>
         </div>
 
         {/* Кнопка вперёд */}
         <div className="absolute -right-4 top-1/2 transform -translate-y-1/2">
           <button 
+            aria-label="Next video"
             onClick={() => setCurrentVideo(currentVideo < videos.length - 1 ? currentVideo + 1 : 0)}
             className="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center hover:bg-white transition-colors cursor-pointer shadow-lg"
           >
-            <i className="ri-arrow-right-s-line text-xl text-gray-800"></i>
+            <ChevronRight size={22} aria-hidden="true" />
           </button>
         </div>
       </div>
