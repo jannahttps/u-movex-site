@@ -18,8 +18,8 @@ export default function Footer() {
             </p>
 
             <div className="flex flex-col gap-2 text-lg font-semibold">
-              <a href="tel:+14076396520" className="hover:underline">
-                +1 (407) 639-6520
+              <a href="tel:+14075579119" className="hover:underline">
+                +1 (407) 557-9119
               </a>
               <a
                 href="mailto:umovexfl@gmail.com"

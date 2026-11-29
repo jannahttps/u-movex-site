@@ -93,12 +93,12 @@ export default function SiteHeader({ dark = false }: SiteHeaderProps) {
 
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <a
-              href="tel:+14076396520"
+              href="tel:+14075579119"
               className={`hidden lg:flex items-center gap-2.5 px-4 xl:px-5 py-2.5 rounded-2xl text-base xl:text-lg font-bold transition whitespace-nowrap ${desktopPhoneClasses}`}
-              aria-label="Call UMOVEX at +1 (407) 639-6520"
+              aria-label="Call UMOVEX at +1 (407) 557-9119"
             >
               <Phone className="w-5 h-5" />
-              +1 (407) 639-6520
+              +1 (407) 557-9119
             </a>
 
             <Link
@@ -109,7 +109,7 @@ export default function SiteHeader({ dark = false }: SiteHeaderProps) {
             </Link>
 
             <a
-              href="tel:+14076396520"
+              href="tel:+14075579119"
               className="lg:hidden bg-blue-600 text-white px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 shadow-[0_10px_24px_rgba(37,99,235,0.28)] hover:bg-blue-700 transition"
               aria-label="Call UMOVEX now"
             >
@@ -169,17 +169,17 @@ export default function SiteHeader({ dark = false }: SiteHeaderProps) {
           </Link>
 
           <a
-            href="tel:+14076396520"
+            href="tel:+14075579119"
             className="block mt-6 bg-blue-600 text-white text-center py-3 rounded-xl font-bold hover:bg-blue-700 transition"
           >
             Call Now
           </a>
 
           <a
-            href="tel:+14076396520"
+            href="tel:+14075579119"
             className="block text-center py-3 rounded-xl border border-slate-300 font-semibold text-slate-900"
           >
-            +1 (407) 639-6520
+            +1 (407) 557-9119
           </a>
         </div>
       </div>
@@ -187,7 +187,7 @@ export default function SiteHeader({ dark = false }: SiteHeaderProps) {
       <div className="fixed bottom-3 left-4 right-4 lg:hidden z-40">
         <div className="flex gap-3 bg-white/95 backdrop-blur shadow-[0_14px_34px_rgba(15,23,42,0.16)] rounded-xl p-2 border border-slate-200">
           <a
-            href="tel:+14076396520"
+            href="tel:+14075579119"
             className="flex-1 bg-blue-600 text-white text-center py-3 rounded-lg font-semibold hover:bg-blue-700 transition"
           >
             Call Now

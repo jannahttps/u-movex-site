@@ -89,7 +89,7 @@ export default function OfficeMoversOrlandoPage() {
 
               <div className="flex flex-col gap-3 sm:flex-row">
                 <a
-                  href="tel:+14076396520"
+                  href="tel:+14075579119"
                   className="rounded-xl bg-blue-500 px-6 py-4 text-center font-semibold text-white shadow-lg shadow-blue-900/30 transition hover:bg-blue-600"
                 >
                   Call for a Free Quote
@@ -214,10 +214,10 @@ export default function OfficeMoversOrlandoPage() {
               </p>
               <div className="flex flex-col gap-3 sm:flex-row">
                 <a
-                  href="tel:+14076396520"
+                  href="tel:+14075579119"
                   className="rounded-xl bg-blue-600 px-5 py-3 text-center font-semibold text-white transition hover:bg-blue-700"
                 >
-                  +1 (407) 639-6520
+                  +1 (407) 557-9119
                 </a>
                 <Link
                   href="/#quote"
@@ -270,7 +270,7 @@ export default function OfficeMoversOrlandoPage() {
 
               <div className="flex flex-col gap-3 sm:flex-row">
                 <a
-                  href="tel:+14076396520"
+                  href="tel:+14075579119"
                   className="rounded-xl bg-blue-500 px-5 py-3 text-center font-semibold text-white transition hover:bg-blue-600"
                 >
                   Call Now

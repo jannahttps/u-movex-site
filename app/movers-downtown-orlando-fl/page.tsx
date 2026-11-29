@@ -36,7 +36,7 @@ export default function MoversDowntownOrlandoPage() {
       "@type": "MovingCompany",
       name: "UMOVEX",
       url: "https://umovex.com",
-      telephone: "+14076396520",
+      telephone: "+14075579119",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Orlando",
@@ -82,10 +82,10 @@ export default function MoversDowntownOrlandoPage() {
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
-                href="tel:+14076396520"
+                href="tel:+14075579119"
                 className="inline-flex items-center justify-center rounded-xl bg-blue-600 px-6 py-3 text-base font-semibold text-white transition hover:bg-blue-700"
               >
-                Call Now: +1 (407) 639-6520
+                Call Now: +1 (407) 557-9119
               </a>
 
               <Link
@@ -239,10 +239,10 @@ export default function MoversDowntownOrlandoPage() {
 
               <div className="space-y-3">
                 <a
-                  href="tel:+14076396520"
+                  href="tel:+14075579119"
                   className="flex items-center justify-center rounded-xl bg-blue-600 px-5 py-3 text-base font-semibold text-white transition hover:bg-blue-700"
                 >
-                  Call +1 (407) 639-6520
+                  Call +1 (407) 557-9119
                 </a>
 
                 <Link

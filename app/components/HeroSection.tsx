@@ -91,7 +91,7 @@ export default function HeroSection() {
               {/* CTA */}
               <div className="flex flex-col gap-3 sm:flex-row sm:gap-4 lg:justify-start">
                 <a
-                  href="tel:+14076396520"
+                  href="tel:+14075579119"
                   className="rounded-lg bg-blue-600 px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-blue-700 sm:px-8 sm:py-4 sm:text-lg"
                 >
                   Call for a Free Quote

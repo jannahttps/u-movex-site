@@ -52,10 +52,10 @@ export default function PromoTimer() {
 
       {/* Кнопка звонка */}
       <a
-        href="tel:+14076396520"
+        href="tel:+14075579119"
         className="block text-center w-full bg-green-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-green-700 transition-colors"
       >
-        📞 Call Now (407) 639-6520
+        📞 Call Now (407) 557-9119
       </a>
 
       {/* Новый текст-приглашение */}

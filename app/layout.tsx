@@ -112,7 +112,7 @@ export default function RootLayout({
             url: "https://umovex.com",
             logo: "https://umovex.com/logo.webp",
             image: ["https://umovex.com/logo.webp"],
-            telephone: "+14076396520",
+            telephone: "+14075579119",
             priceRange: "$$",
             description:
               "Trusted local movers in Orlando, FL specializing in apartment, home, residential, and office moving, with packing, loading, and unloading services.",
@@ -154,7 +154,7 @@ export default function RootLayout({
             ],
             contactPoint: {
               "@type": "ContactPoint",
-              telephone: "+14076396520",
+              telephone: "+14075579119",
               contactType: "customer service",
               areaServed: "US",
               availableLanguage: ["English"],

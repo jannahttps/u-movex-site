@@ -54,7 +54,7 @@ export default function PrivacyPolicyPage() {
         You may request access, correction, or deletion of your personal information by contacting us:
       </p>
       <ul style={{ paddingLeft: 20, marginBottom: 16 }}>
-        <li>📞 +1 (407) 639-6520</li>
+        <li>📞 +1 (407) 557-9119</li>
         <li>📧 info@u-movex.com</li>
       </ul>
 
