@@ -18,7 +18,7 @@ export default function HeroSection() {
           <div className="grid items-center gap-8 lg:grid-cols-3">
 
             {/* LEFT */}
-            <div className="order-1 text-center lg:col-span-1 lg:text-left">
+            <div className="order-1 text-center lg:col-span-1 lg:text-left lg:self-start lg:pt-6">
               
               <div className="mb-4 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium text-white/90 backdrop-blur-sm">
                 UMOVEX LICENSED LOCAL MOVING
