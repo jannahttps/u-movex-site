@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   description:
     "How U-MOVEX collects, uses and protects your personal information. Privacy policy for moving services in Orlando and across Florida.",
   robots: { index: true, follow: true },
-  alternates: { canonical: "https://u-movex.com/privacy-policy" },
+  alternates: { canonical: "https://umovex.com/privacy-policy" },
 };
 
 export default function PrivacyPolicyPage() {
