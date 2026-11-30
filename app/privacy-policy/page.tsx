@@ -15,8 +15,8 @@ export default function PrivacyPolicyPage() {
       <p style={{ marginBottom: 24 }}>Last updated: September, 2025</p>
 
       <p style={{ marginBottom: 16 }}>
-        At <strong>U-MOVEX</strong>, accessible from{" "}
-        <a href="https://u-movex.com" rel="noopener noreferrer">https://u-movex.com</a>, we respect and value your
+        At <strong>UMOVEX</strong>, accessible from{" "}
+        <a href="https://umovex.com" rel="noopener noreferrer">https://u-movex.com</a>, we respect and value your
         privacy. This Privacy Policy explains how we collect, use, and protect your information when you use our website
         and services.
       </p>
@@ -55,7 +55,7 @@ export default function PrivacyPolicyPage() {
       </p>
       <ul style={{ paddingLeft: 20, marginBottom: 16 }}>
         <li>📞 +1 (407) 557-9119</li>
-        <li>📧 info@u-movex.com</li>
+        <li>📧 umovexfl@gmail.com</li>
       </ul>
 
       <h2 style={{ fontSize: 22, fontWeight: 700, marginTop: 28, marginBottom: 8 }}>Changes to This Policy</h2>
