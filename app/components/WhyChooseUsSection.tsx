@@ -25,7 +25,7 @@ export default function WhyChooseUsSection() {
         </header>
         <ul className={styles.grid}>
           {benefits.map(({ title, Icon }) => (
-            <li key={title}><span className={styles.icon}><Icon aria-hidden="true" /></span><h3>{title}</h3></li>
+            <li key={title} tabIndex={0}><span className={styles.icon}><Icon aria-hidden="true" /></span><h3>{title}</h3></li>
           ))}
         </ul>
         <ul className={styles.trust}>

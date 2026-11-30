@@ -16,7 +16,7 @@
 .content h2 span { color:var(--blue); }
 .intro { max-width:54vw; font-size:clamp(17px,1.28vw,26px); line-height:1.5; color:#35435e; }
 .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25vw 1.05vw; margin:2.85vw 0 0; padding:0; list-style:none; }
-.grid li { display:flex; align-items:center; gap:1vw; padding:1.15vw; min-height:6.9vw; border:1px solid #d6e1f2; border-radius:1.05vw; background:linear-gradient(145deg,#fafcffed,#f6f9fdee); box-shadow:0 3px 4px #223b7024; }
+.grid li { display:flex; align-items:center; gap:1vw; padding:1.15vw; min-height:6.9vw; position:relative; isolation:isolate; border:1px solid transparent; border-radius:1.05vw; }
 .grid h3 { font-size:clamp(14px,1.15vw,24px); line-height:1.25; letter-spacing:-.025em; font-weight:700; }
 .icon { flex:none; display:grid; place-items:center; width:3.8vw; aspect-ratio:1; border-radius:1.1vw; background:#eaf1fc; color:var(--blue); }
 .icon svg { width:58%; height:58%; stroke-width:2; }
@@ -51,4 +51,39 @@
   .grid { grid-template-columns:1fr; gap:10px; }
   .grid li { min-height:62px; }
   .grid h3 { font-size:16px; }
+}
+
+.grid li::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border:1px solid #d6e1f2; border-radius:inherit; background:linear-gradient(145deg,#fafcff,#f6f9fd); box-shadow:0 3px 4px #223b7024;
+}
+.grid li::after {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  pointer-events: none;
+  left: clamp(10px,1.15vw,22px);
+  top: 0;
+  width: clamp(45px,3.85vw,72px);
+  aspect-ratio: 180 / 188;
+  background: url('/benefit-gator.webp') center / contain no-repeat;
+  opacity: 0;
+  transform: translateY(4%) rotate(-10deg);
+  transform-origin: bottom center;
+}
+.grid li:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.grid li:focus-visible, .grid li:active { z-index: 1; }
+.grid li:focus-visible::after, .grid li:active::after {
+  opacity: 1;
+  transform: translateY(-80%) rotate(-4deg);
+}
+@media (hover:hover) {
+  .grid li:hover { z-index: 1; }
+  .grid li:hover::after { opacity: 1; transform: translateY(-80%) rotate(-4deg); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .grid li::after { transition: transform .32s cubic-bezier(.2,.8,.25,1.12), opacity .16s ease-out; }
 }
