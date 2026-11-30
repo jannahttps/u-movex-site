@@ -5,6 +5,8 @@ import { ArrowRight, Box, Building2, House, Laptop } from 'lucide-react';
 import WorkGallery from './WorkGallery';
 import styles from './ServicesSection.module.css';
 
+const coverPhoto = '03-UMOVEX-crew-beside-the-moving-truck.webp';
+
 const services = [
   { title: 'Local', detail: 'Moves', href: '/local-movers-orlando', Icon: House },
   { title: 'Apartment', detail: 'Moving', href: '/apartment-movers-orlando', Icon: Building2 },
@@ -16,7 +18,12 @@ export default function ServicesSection() {
   const photos = readdirSync(path.join(process.cwd(), 'public/work-gallery'), { withFileTypes: true })
     .filter(entry => entry.isFile() && /\.(webp|avif|jpe?g|png)$/i.test(entry.name))
     .map(entry => entry.name)
-    .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
+    .sort((a, b) => {
+      if (a === b) return 0;
+      if (a === coverPhoto) return -1;
+      if (b === coverPhoto) return 1;
+      return a.localeCompare(b, 'en', { numeric: true });
+    })
     .map(name => ({
       src: '/work-gallery/' + encodeURIComponent(name),
       alt: name.replace(/\.[^.]+$/, '').replace(/^\d+[-_ ]*/, '').replace(/[-_]+/g, ' '),
