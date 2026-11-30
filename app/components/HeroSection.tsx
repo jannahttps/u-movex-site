@@ -11,7 +11,7 @@ export default function HeroSection() {
     <section className="relative min-h-screen pb-20 pt-36 sm:pt-40 lg:pb-10">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div
-          className="absolute inset-0 scale-[1.08] bg-cover bg-[position:24%_center] bg-no-repeat lg:scale-[1.30] lg:bg-center"
+          className="absolute inset-0 scale-[1.08] bg-cover bg-[position:24%_center] bg-no-repeat lg:scale-[1.00] lg:bg-center"
           style={{
             backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.48)), url("/florida-crew-hero.webp")`,
           }}
