@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Privacy Policy | U-MOVEX",
   description:
-    "How U-MOVEX collects, uses and protects your personal information. Privacy policy for moving services in Orlando and across Florida.",
+    "How UMOVEX collects, uses and protects your personal information. Privacy policy for moving services in Orlando and across Florida.",
   robots: { index: true, follow: true },
   alternates: { canonical: "https://umovex.com/privacy-policy" },
 };
@@ -16,7 +16,7 @@ export default function PrivacyPolicyPage() {
 
       <p style={{ marginBottom: 16 }}>
         At <strong>UMOVEX</strong>, accessible from{" "}
-        <a href="https://umovex.com" rel="noopener noreferrer">https://u-movex.com</a>, we respect and value your
+        <a href="https://umovex.com" rel="noopener noreferrer">https://umovex.com</a>, we respect and value your
         privacy. This Privacy Policy explains how we collect, use, and protect your information when you use our website
         and services.
       </p>
