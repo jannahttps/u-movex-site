@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import SiteHeader from '../components/SiteHeader';
+import MovingOffer from '../components/MovingOffer';
+import offerStyles from '../components/MovingOffer.module.css';
 
 export const metadata: Metadata = {
   title: 'Packing Services Orlando, FL | UMOVEX Moving Company',
@@ -87,19 +89,25 @@ export default function PackingServicesOrlandoPage() {
                 </span>
               </div>
 
+              <div className="my-6 w-full max-w-[412px]">
+                <div className={offerStyles.offer}>
+                  <MovingOffer />
+                </div>
+              </div>
+
               <div className="flex flex-col gap-3 sm:flex-row">
                 <a
                   href="tel:+14075579119"
                   className="rounded-xl bg-blue-500 px-6 py-4 text-center font-semibold text-white shadow-lg shadow-blue-900/30 transition hover:bg-blue-600"
                 >
-                  Call for a Free Quote
+                  Call Now
                 </a>
 
                 <Link
                   href="/#quote"
                   className="rounded-xl border border-white/20 bg-white/10 px-6 py-4 text-center font-semibold text-white backdrop-blur-sm transition hover:bg-white/15"
                 >
-                  Get a Moving Estimate
+                  Request a Move
                 </Link>
               </div>
             </div>
@@ -223,7 +231,7 @@ export default function PackingServicesOrlandoPage() {
                   href="/#quote"
                   className="rounded-xl border border-gray-300 bg-white px-5 py-3 text-center font-semibold text-gray-800 transition hover:bg-gray-50"
                 >
-                  Request Estimate
+                  Request a Move
                 </Link>
               </div>
             </div>
