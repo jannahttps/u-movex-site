@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Google",
+    "rating": 5,
+    "count": 29,
+    "url": "https://maps.app.goo.gl/J2Krsd8W3v39f8HPA?g_st=ic"
+  },
+  {
+    "name": "Yelp",
+    "rating": 5,
+    "count": 14,
+    "url": "https://www.yelp.com/biz/u-movex-orlando-2#reviews"
+  },
+  {
+    "name": "Thumbtack",
+    "rating": 5,
+    "count": 39,
+    "url": "https://www.thumbtack.com/fl/orlando/moving-companies/umovex/service/577676065484718091"
+  }
+]

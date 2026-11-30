@@ -1,0 +1,52 @@
+.section { background:radial-gradient(ellipse at 50% 35%,#fff 0%,#f7fafe 57%,#f0f5fc 100%); padding:18px clamp(24px,4vw,80px) 32px; color:#131d31; text-align:center; }
+.inner { max-width:1120px; margin:auto; }
+.eyebrow { display:flex; justify-content:center; align-items:center; gap:20px; color:#155dff; font-size:clamp(15px,1.09vw,20px); font-weight:700; letter-spacing:.13em; text-transform:uppercase; }
+.eyebrow::before,.eyebrow::after { content:''; width:30px; height:2px; background:currentColor; }
+.header h2 { margin:10px 0 8px; font-size:clamp(28px,2.26vw,42px); line-height:1.22; letter-spacing:-.038em; font-weight:750; }
+.stars,.smallStars { color:#ffbc00; letter-spacing:2px; line-height:1.2; }
+.stars { font-size:32px; }
+.intro { max-width:690px; margin:4px auto 27px; font-size:clamp(17px,1.16vw,21px); line-height:1.6; color:#45536b; }
+.platforms { list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(14px,1.8vw,34px); margin:0 8px; padding:0; }
+.card,.testimonial { background:linear-gradient(155deg,#ffffffed,#f8fafd); border:1px solid #d6e4f7; box-shadow:0 4px 5px #142d5324,0 10px 25px #1d44800a; border-radius:18px; }
+.card { padding:16px 12px 14px; display:flex; flex-direction:column; align-items:center; }
+.card h3 { display:flex; gap:16px; align-items:center; font-size:22px; font-weight:700; letter-spacing:-.03em; }
+.logo { width:46px; height:46px; background:url('/review-brand-marks.webp') left center / 300% 100% no-repeat; mix-blend-mode:multiply; }
+.logo[data-brand="Yelp"] { background-position:center; }
+.logo[data-brand="Thumbtack"] { background-position:right; }
+.score { margin:7px 0 0; font-size:43px; line-height:1.15; }
+.smallStars { font-size:25px; margin:1px 0 2px; }
+.count,.card a { font-size:20px; }
+.count { color:#56657d; }
+.card a { color:#1359eb; margin-top:8px; padding:2px 5px; font-weight:600; }
+.card a:hover { text-decoration:underline; }
+.slider { position:relative; margin-top:32px; }
+.testimonial { min-height:252px; display:grid; align-content:center; justify-items:center; padding:21px clamp(36px,5vw,90px) 26px; }
+.testimonial blockquote { max-width:920px; margin:20px 0; font-size:clamp(17px,1.12vw,21px); line-height:1.55; letter-spacing:-.015em; }
+.author { font-size:20px; font-weight:700; }
+.caption { color:#175bea; margin-top:5px; font-size:17px; }
+.prev,.next { position:absolute; top:50%; width:54px; height:54px; border:1px solid #e2eafa; border-radius:50%; background:#fdfefe; box-shadow:0 5px 12px #17345d22; display:grid; place-items:center; }
+.prev { left:0; transform:translate(-50%,-50%); }
+.next { right:0; transform:translate(50%,-50%); }
+.prev svg,.next svg { stroke-width:3.25; width:27px; height:27px; }
+.prev:hover,.next:hover { background:#eff5ff; }
+.dots { display:flex; justify-content:center; margin-top:12px; }
+.dots button { width:27px; height:38px; display:grid; place-items:center; }
+.dots button::after { content:''; width:15px; height:15px; background:#cdd5e1; border-radius:50%; }
+.dots button[aria-current]::after { background:#155dff; }
+.section :is(button,a):focus-visible { outline:3px solid #155dff; outline-offset:2px; }
+@media(max-width:700px) {
+  .section { padding:30px 20px; }
+  .platforms { margin:0; gap:10px; }
+  .card { padding:13px 4px; border-radius:14px; }
+  .card h3 { flex-direction:column; gap:2px; font-size:15px; }
+  .score { font-size:30px; }
+  .smallStars { font-size:16px; letter-spacing:0; }
+  .count,.card a { font-size:14px; }
+  .card a { padding:10px 0; margin:0; }
+  .logo { width:34px; height:34px; }
+  .slider { margin:22px 2px 0; }
+  .testimonial { min-height:300px; padding:20px 23px; }
+  .prev,.next { width:42px; height:42px; }
+  .testimonial blockquote { margin:14px 0; }
+}
+@media(max-width:360px) { .platforms { gap:5px; } .card a,.count { font-size:12px; } }
