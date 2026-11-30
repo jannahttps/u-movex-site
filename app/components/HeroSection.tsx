@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { Banknote, CreditCard, Smartphone } from 'lucide-react';
+import { Box, Building, Building2, CircleCheck, CreditCard, House, ShieldCheck } from 'lucide-react';
+import styles from './MovingOffer.module.css';
 import ContactForm from './ContactForm';
 import VideoCarousel from './VideoCarousel';
 
@@ -18,47 +19,41 @@ export default function HeroSection() {
           <div className="grid items-center gap-8 lg:grid-cols-3">
 
             {/* LEFT */}
-            <div className="order-1 text-center lg:col-span-1 lg:text-left lg:self-start lg:pt-6">
-              
-              <div className="mb-4 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium text-white/90 backdrop-blur-sm">
-                UMOVEX LICENSED LOCAL MOVING
-              </div>
-
-              <h1 className="mb-4 text-4xl font-bold leading-tight text-white sm:mb-6 sm:text-5xl lg:text-4xl">
-                Movers in Orlando, FL
-                <br />
-                <span className="text-blue-400">You Can Trust</span>
-              </h1>
-
-              <p className="mb-6 text-base leading-relaxed text-white/90 sm:mb-8 lg:text-sm">
-                Reliable local movers in Orlando for apartments, homes, and offices.
-                UMOVEX offers packing, loading, unloading, and full-service local
-                moving designed to make your relocation easier.
-              </p>
-
-              <section id="pricing" aria-label="Moving rates" className="mb-4 scroll-mt-40 rounded-2xl border border-white/15 bg-black/30 p-4 text-white backdrop-blur-md">
-                <p><strong className="text-4xl font-bold">$150</strong><span className="ml-2 text-sm">per hour</span></p>
-                <p className="mt-1 font-semibold">2-hour minimum</p>
-                <p className="mt-1 text-sm text-white/90">Fixed hourly rate. No hidden fees.</p>
-                <ul aria-label="Accepted payment methods" className="mt-3 flex flex-wrap justify-center gap-x-3 gap-y-2 border-t border-white/15 pt-3 text-xs lg:justify-start">
-                  <li className="flex items-center gap-1"><Banknote size={16} aria-hidden="true" /> Cash</li>
-                  <li className="flex items-center gap-1"><Smartphone size={16} aria-hidden="true" /> Zelle</li>
-                  <li className="flex items-center gap-1"><CreditCard size={16} aria-hidden="true" /> Credit cards</li>
+            <div className={`order-1 lg:self-start lg:pt-6 ${styles.offer}`}>
+              <div className={styles.badge}><ShieldCheck size={16} aria-hidden="true" /> UMOVEX LICENSED LOCAL MOVING</div>
+              <h1 className={styles.title}>Movers in Orlando, FL<span>You Can Trust</span></h1>
+              <p className={styles.intro}>Reliable local movers in Orlando for apartments, homes, and offices. Professional, efficient and stress-free moving throughout Central Florida.</p>
+              <section id="pricing" aria-label="Moving rates" className={styles.rate}>
+                <div className={styles.amount}>
+                  <p><strong>$150</strong><small>/ hour</small></p>
+                  <b>2-hour minimum</b>
+                </div>
+                <ul className={styles.list}>
+                  {['2 professional movers', 'Fully equipped truck', 'Furniture protection included', 'Disassembly & reassembly', 'No hidden fees'].map(feature => (
+                    <li key={feature}>
+                      <CircleCheck size={15} strokeWidth={2.5} aria-hidden="true" />
+                      <span>{feature}{feature === 'Furniture protection included' && <small className={styles.note}>(blankets, shrink wrap &amp; tape)</small>}</span>
+                    </li>
+                  ))}
                 </ul>
               </section>
-
-              <nav aria-label="Moving services" className="grid auto-rows-fr grid-cols-2 gap-2">
+              <nav aria-label="Moving services" className={styles.services}>
                 {[
-                  { href: '/local-movers-orlando', label: 'Local moves' },
-                  { href: '/office-movers-orlando', label: 'Office moving' },
-                  { href: '/packing-services-orlando', label: 'Packing & unpacking' },
-                  { href: '/apartment-movers-orlando', label: 'Apartment moving' },
-                ].map(({ href, label }) => (
-                  <Link key={href} href={href} className="grid min-h-11 place-items-center rounded-xl border border-white/15 bg-black/30 px-2 py-2 text-sm font-semibold text-white backdrop-blur-md hover:bg-black/45 motion-safe:transition motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-[1.025] hover:shadow-lg motion-safe:active:scale-[0.98]">
-                    {label}
+                  { href: '/local-movers-orlando', first: 'Local', second: 'moves', Icon: House },
+                  { href: '/apartment-movers-orlando', first: 'Apartment', second: 'moving', Icon: Building2 },
+                  { href: '/packing-services-orlando', first: 'Packing &', second: 'unpacking', Icon: Box },
+                  { href: '/office-movers-orlando', first: 'Office', second: 'moving', Icon: Building },
+                ].map(({ href, first, second, Icon }) => (
+                  <Link key={href} href={href} className={styles.service}>
+                    <Icon size={24} strokeWidth={1.6} aria-hidden="true" />
+                    <span>{first}<br />{second}</span>
                   </Link>
                 ))}
               </nav>
+              <div className={styles.trust}>
+                <span><ShieldCheck size={21} aria-hidden="true" /> Licensed &amp; Insured</span>
+                <span><CreditCard size={21} aria-hidden="true" /> Cash · Zelle · Credit Cards</span>
+              </div>
 
               <a href="#quote" className="mt-4 block rounded-lg bg-blue-600 px-4 py-3 text-center text-sm font-semibold text-white hover:bg-blue-700 lg:hidden motion-safe:transition motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-[1.025] hover:shadow-lg motion-safe:active:scale-[0.98]">
                 Request a Move
