@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import Link from "next/link";
 import SiteHeader from "../components/SiteHeader";
+import MovingOffer from '../components/MovingOffer';
+import offerStyles from '../components/MovingOffer.module.css';
 import Footer from "../components/Footer";
 
 export const metadata: Metadata = {
@@ -79,6 +81,12 @@ export default function MoversWinterParkPage() {
               scheduling, our team is ready to help.
             </p>
 
+            <div className="my-6 w-full max-w-[412px]">
+              <div className={offerStyles.offer}>
+                <MovingOffer />
+              </div>
+            </div>
+
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
                 href="tel:+14075579119"
@@ -91,7 +99,7 @@ export default function MoversWinterParkPage() {
                 href="/#quote"
                 className="inline-flex items-center justify-center rounded-xl border border-white/20 bg-white/10 px-6 py-3 text-base font-semibold text-white transition hover:bg-white/15"
               >
-                Get a Free Quote
+                Request a Move
               </Link>
             </div>
           </div>
@@ -249,7 +257,7 @@ export default function MoversWinterParkPage() {
                   href="/#quote"
                   className="flex items-center justify-center rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-base font-semibold text-white transition hover:bg-white/15"
                 >
-                  Request a Quote
+                  Request a Move
                 </Link>
               </div>
             </div>
