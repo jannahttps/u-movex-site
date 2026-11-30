@@ -11,7 +11,7 @@ export default function HeroSection() {
     <section
       className="relative min-h-screen bg-cover bg-center bg-no-repeat pb-20 pt-36 sm:pt-40 lg:pb-10"
       style={{
-        backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.48)), url("/umovex-hero.jpg")`,
+        backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.48)), url("/florida-crew-hero.webp")`,
       }}
     >
       <div className="flex min-h-[calc(100vh-96px)] items-center justify-center px-4 sm:px-8">
