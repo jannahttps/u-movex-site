@@ -120,7 +120,7 @@ export default function Footer() {
 
         {/* BOTTOM */}
         <div className="border-t border-gray-700 pt-6">
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div className="grid gap-5 md:grid-cols-[1fr_auto_1fr] md:items-center">
 
             <div className="text-center text-sm text-gray-400 md:text-left space-y-1">
               <p>
@@ -140,8 +140,8 @@ export default function Footer() {
             </div>
 
             {/* SOCIAL */}
-            <div className="flex items-center justify-center gap-3">
-              <p className="min-w-0 text-sm text-gray-500">Want a website like this? Email me at <a className="hover:underline" href="mailto:jannahttp@gmail.com">jannahttp@gmail.com</a>.</p>
+            <p className="min-w-0 text-center text-sm text-gray-500">Want a website like this? Email me at <a className="hover:underline" href="mailto:jannahttp@gmail.com">jannahttp@gmail.com</a>.</p>
+            <div className="flex items-center justify-center gap-3 md:justify-self-end">
               <a
                 aria-label="UMOVEX on TikTok"
                 href="https://www.tiktok.com/@umovex"
