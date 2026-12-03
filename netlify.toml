@@ -26,3 +26,48 @@
   from = "/contacts"
   to = "/#contacts"
   status = 301
+
+[[redirects]]
+  from = "/reviews"
+  to = "/#reviews"
+  status = 301
+
+[[redirects]]
+  from = "/services"
+  to = "/#services"
+  status = 301
+
+[[redirects]]
+  from = "/services/furniture-assembly"
+  to = "/local-movers-orlando#pricing"
+  status = 301
+
+[[redirects]]
+  from = "/services/homes-apartments"
+  to = "/apartment-movers-orlando"
+  status = 301
+
+[[redirects]]
+  from = "/services/hourly-full-service"
+  to = "/#pricing"
+  status = 301
+
+[[redirects]]
+  from = "/services/loading-unloading"
+  to = "/local-movers-orlando"
+  status = 301
+
+[[redirects]]
+  from = "/services/movers-crew"
+  to = "/local-movers-orlando#pricing"
+  status = 301
+
+[[redirects]]
+  from = "/services/offices-commercial"
+  to = "/office-movers-orlando"
+  status = 301
+
+[[redirects]]
+  from = "/services/packing-unpacking"
+  to = "/packing-services-orlando"
+  status = 301
