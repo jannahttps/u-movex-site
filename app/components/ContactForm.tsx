@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { User, Phone, Mail, MapPin, Flag, Calendar, House, MessageSquare, Contact } from 'lucide-react';
+import { User, Phone, Mail, MapPin, Calendar, House, MessageSquare, Contact } from 'lucide-react';
 import PromoTimer from "./PromoTimer";
 
 const SHOW_PROMO_TIMER = false;
@@ -318,7 +318,7 @@ export default function ContactForm() {
                 <input
                   type="email"
                   name="email"
-                  placeholder="Email Address" aria-label="Email Address"
+                  placeholder="Email" aria-label="Email"
                   value={s.email}
                   onChange={handleChange}
                   autoComplete="email"
@@ -336,7 +336,7 @@ export default function ContactForm() {
                 <input
                   type="tel"
                   name="phoneNumber"
-                  placeholder="Your phone number" aria-label="Your phone number"
+                  placeholder="Phone" aria-label="Phone"
                   value={s.phoneNumber}
                   onChange={handleChange}
                   inputMode="tel"
@@ -365,7 +365,7 @@ export default function ContactForm() {
               </div>
 
               <div className="relative md:col-span-2">
-                <Flag size={16} aria-hidden="true" className="pointer-events-none absolute left-3 top-4 text-slate-500" />
+                <MapPin size={16} aria-hidden="true" className="pointer-events-none absolute left-3 top-4 text-slate-500" />
                 <input
                   type="text"
                   name="dropoffAddress"
