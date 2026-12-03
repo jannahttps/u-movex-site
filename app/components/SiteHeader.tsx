@@ -32,9 +32,11 @@ type SiteHeaderProps = {
 
 export default function SiteHeader({ dark = false }: SiteHeaderProps) {
   const [open, setOpen] = useState(false);
+  const [previewToolbar, setPreviewToolbar] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
+    setPreviewToolbar(window.location.hostname.startsWith('deploy-preview-'));
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener('scroll', onScroll);
@@ -175,7 +177,7 @@ export default function SiteHeader({ dark = false }: SiteHeaderProps) {
         </div>
       </div>
 
-      <div className="fixed bottom-3 left-4 right-4 lg:hidden z-40">
+      <div className={`fixed left-4 right-4 lg:hidden z-40 ${previewToolbar ? "bottom-16" : "bottom-3"}`}>
         <div className="flex gap-3 bg-white/95 backdrop-blur shadow-[0_14px_34px_rgba(15,23,42,0.16)] rounded-xl p-2 border border-slate-200">
           <a
             href="tel:+14075579119"
