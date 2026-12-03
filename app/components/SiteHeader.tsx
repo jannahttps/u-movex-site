@@ -1,5 +1,6 @@
 'use client';
 
+import MoveRequestLink from './MoveRequestLink';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Mail, Phone, Menu, X } from 'lucide-react';
@@ -96,6 +97,7 @@ export default function SiteHeader({ dark = false }: SiteHeaderProps) {
           </nav>
 
           <div className="flex shrink-0 items-center gap-2 justify-self-end">
+            <MoveRequestLink className="hidden lg:inline-flex rounded-xl bg-blue-600 px-3 py-2 text-sm font-semibold whitespace-nowrap text-white hover:bg-blue-700">Request a Move</MoveRequestLink>
             <div className="hidden justify-items-stretch gap-1 lg:grid">
               <a href="tel:+14075579119" className={`flex items-center justify-center gap-2.5 rounded-2xl px-4 py-2.5 text-base font-bold whitespace-nowrap ${desktopPhoneClasses} motion-safe:transition motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-[1.025] hover:shadow-lg motion-safe:active:scale-[0.98]`}>
                 <Phone size={20} aria-hidden="true" /> +1 (407) 557-9119
@@ -181,12 +183,11 @@ export default function SiteHeader({ dark = false }: SiteHeaderProps) {
           >
             Call Now
           </a>
-          <Link
-            href="/#quote"
+          <MoveRequestLink
             className="flex-1 border border-slate-300 text-center py-3 rounded-lg font-semibold text-slate-900 hover:bg-slate-50 transition"
           >
             Request a Move
-          </Link>
+          </MoveRequestLink>
         </div>
       </div>
     </>

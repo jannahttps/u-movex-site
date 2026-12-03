@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { User, Phone, Mail, MapPin, Flag, Calendar, House, MessageSquare, Contact } from 'lucide-react';
 import PromoTimer from "./PromoTimer";
 
 const SHOW_PROMO_TIMER = false;
@@ -236,7 +237,7 @@ export default function ContactForm() {
 
   return (
     <section
-      id="quote" className="scroll-mt-40 mx-auto my-6 w-full max-w-4xl px-4 sm:px-6"
+      id="quote" tabIndex={-1} aria-label="Request a move" className="outline-none scroll-mt-12 mx-auto my-6 w-full max-w-4xl px-4 sm:px-6"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       {SHOW_PROMO_TIMER && <PromoTimer />}
@@ -298,7 +299,8 @@ export default function ContactForm() {
               <input type="hidden" name="form-name" value="contact" />
               <input type="hidden" name="bot-field" value="" />
 
-              <div className="md:col-span-2">
+              <div className="relative md:col-span-2">
+                <User size={16} aria-hidden="true" className="pointer-events-none absolute left-3 top-4 text-slate-500" />
                 <input
                   type="text"
                   name="fullName"
@@ -307,19 +309,20 @@ export default function ContactForm() {
                   required
                   value={s.fullName}
                   onChange={handleChange}
-                  className="w-full rounded-xl border border-gray-300 px-4 py-3 text-base outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                  className="w-full rounded-xl border border-gray-300 pl-9 pr-3 py-3 text-base outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 />
               </div>
 
-              <div>
+              <div className="relative">
+                <Mail size={16} aria-hidden="true" className="pointer-events-none absolute left-3 top-4 text-slate-500" />
                 <input
                   type="email"
                   name="email"
-                  placeholder="Email Address"
+                  placeholder="Email Address" aria-label="Email Address"
                   value={s.email}
                   onChange={handleChange}
                   autoComplete="email"
-                  className={`w-full rounded-xl border px-4 py-3 text-base outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 ${
+                  className={`w-full rounded-xl border pl-9 pr-3 py-3 text-base outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 ${
                     s.emailError ? "border-red-500" : "border-gray-300"
                   }`}
                 />
@@ -328,16 +331,17 @@ export default function ContactForm() {
                 )}
               </div>
 
-              <div>
+              <div className="relative">
+                <Phone size={16} aria-hidden="true" className="pointer-events-none absolute left-3 top-4 text-slate-500" />
                 <input
                   type="tel"
                   name="phoneNumber"
-                  placeholder="Your phone number"
+                  placeholder="Your phone number" aria-label="Your phone number"
                   value={s.phoneNumber}
                   onChange={handleChange}
                   inputMode="tel"
                   autoComplete="tel"
-                  className={`w-full rounded-xl border px-4 py-3 text-base outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 ${
+                  className={`w-full rounded-xl border pl-9 pr-3 py-3 text-base outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 ${
                     s.phoneError ? "border-red-500" : "border-gray-300"
                   }`}
                 />
@@ -346,29 +350,31 @@ export default function ContactForm() {
                 )}
               </div>
 
-              <div className="md:col-span-2">
+              <div className="relative md:col-span-2">
+                <MapPin size={16} aria-hidden="true" className="pointer-events-none absolute left-3 top-4 text-slate-500" />
                 <input
                   type="text"
                   name="pickupAddress"
-                  placeholder="Pick-Up Address"
+                  placeholder="Moving From (Address)" aria-label="Moving From (Address)"
                   required
                   value={s.pickupAddress}
                   onChange={handleChange}
                   autoComplete="street-address"
-                  className="w-full rounded-xl border border-gray-300 px-4 py-3 text-base outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                  className="w-full rounded-xl border border-gray-300 pl-9 pr-3 py-3 text-base outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 />
               </div>
 
-              <div className="md:col-span-2">
+              <div className="relative md:col-span-2">
+                <Flag size={16} aria-hidden="true" className="pointer-events-none absolute left-3 top-4 text-slate-500" />
                 <input
                   type="text"
                   name="dropoffAddress"
-                  placeholder="Drop-Off Address"
+                  placeholder="Moving To (Address)" aria-label="Moving To (Address)"
                   required
                   value={s.dropoffAddress}
                   onChange={handleChange}
                   autoComplete="street-address"
-                  className="w-full rounded-xl border border-gray-300 px-4 py-3 text-base outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                  className="w-full rounded-xl border border-gray-300 pl-9 pr-3 py-3 text-base outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 />
               </div>
 
@@ -377,7 +383,7 @@ export default function ContactForm() {
                   htmlFor="movingDate"
                   className="mb-1 block text-sm font-medium text-gray-600"
                 >
-                  Preferred Moving Date
+                  <Calendar size={16} aria-hidden="true" className="mr-2 inline-block text-slate-500" />Preferred Moving Date
                 </label>
                 <div className="relative">
                   <input
@@ -401,7 +407,7 @@ export default function ContactForm() {
                   htmlFor="bedrooms"
                   className="mb-1 block text-sm font-medium text-gray-600"
                 >
-                  Home Size
+                  <House size={16} aria-hidden="true" className="mr-2 inline-block text-slate-500" />Home Size
                 </label>
                 <select
                   id="bedrooms"
@@ -423,20 +429,21 @@ export default function ContactForm() {
                 </select>
               </div>
 
-              <div className="md:col-span-2">
+              <div className="relative md:col-span-2">
+                <MessageSquare size={16} aria-hidden="true" className="pointer-events-none absolute left-3 top-4 text-slate-500" />
                 <textarea
                   name="comments"
-                  placeholder="Comments"
+                  placeholder="Comments" aria-label="Comments"
                   rows={4}
                   value={s.comments}
                   onChange={handleChange}
-                  className="w-full rounded-xl border border-gray-300 px-4 py-3 text-base outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                  className="w-full rounded-xl border border-gray-300 pl-9 pr-3 py-3 text-base outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 />
               </div>
 
               <div className="md:col-span-2 rounded-xl border border-gray-200 p-4">
                 <p className="mb-3 font-medium text-gray-800">
-                  Preferred Contact Method
+                  <Contact size={16} aria-hidden="true" className="mr-2 inline-block text-slate-500" />Preferred Contact Method
                 </p>
 
                 <div className="flex flex-col gap-3 sm:flex-row sm:gap-6">
