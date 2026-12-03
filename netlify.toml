@@ -21,3 +21,8 @@
   to = "https://umovex.com/:splat"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/contacts"
+  to = "/#contacts"
+  status = 301
