@@ -11,7 +11,7 @@ export default function MovingOffer() {
           <b>2-hour minimum</b>
         </div>
         <ul className={styles.list}>
-          {['2 professional movers', 'Fully equipped truck', 'Furniture protection included', 'Disassembly & reassembly', 'No hidden fees'].map(feature => (
+          {['2 professional movers', 'Fully equipped 22-foot truck', 'Furniture protection included', 'Disassembly & reassembly', 'No hidden fees', 'No deposit required'].map(feature => (
             <li key={feature}>
               <CircleCheck size={15} strokeWidth={2.5} aria-hidden="true" />
               <span>{feature}{feature === 'Furniture protection included' && <small className={styles.note}>(blankets, shrink wrap &amp; tape)</small>}</span>
