@@ -6,3 +6,7 @@ html {
   scroll-padding-top: 90px;
   scroll-behavior: smooth;
 }
+/* The Netlify review drawer otherwise covers the fixed booking bar in mobile previews. */
+@media (max-width: 1023px) {
+  iframe[title="Netlify Drawer"] { display: none !important; }
+}
