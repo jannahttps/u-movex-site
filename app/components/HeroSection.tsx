@@ -1,5 +1,6 @@
 'use client';
 
+import MoveRequestLink from './MoveRequestLink';
 import MovingOffer from './MovingOffer';
 import { ShieldCheck } from 'lucide-react';
 import styles from './MovingOffer.module.css';
@@ -28,9 +29,9 @@ export default function HeroSection() {
               <p className={styles.intro}>Reliable local movers in Orlando for apartments, homes, and offices. Professional, efficient and stress-free moving throughout Central Florida.</p>
               <MovingOffer />
 
-              <a href="#quote" className="mt-4 block rounded-lg bg-blue-600 px-4 py-3 text-center text-sm font-semibold text-white hover:bg-blue-700 lg:hidden motion-safe:transition motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-[1.025] hover:shadow-lg motion-safe:active:scale-[0.98]">
+              <MoveRequestLink className="mt-4 block rounded-lg bg-blue-600 px-4 py-3 text-center text-sm font-semibold text-white hover:bg-blue-700 lg:hidden motion-safe:transition motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-[1.025] hover:shadow-lg motion-safe:active:scale-[0.98]">
                 Request a Move
-              </a>
+              </MoveRequestLink>
             </div>
 
             {/* CENTER */}

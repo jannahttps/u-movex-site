@@ -39,10 +39,34 @@ export default function VideoCarousel() {
     const videoElement = videoRef.current;
     if (!videoElement) return;
 
-    videoElement
-      .play()
-      .then(() => setAutoplayFailed(false)) // Удаляем подсказку, если всё ок
-      .catch(() => setAutoplayFailed(true)); // Показываем сообщение
+    let active = true;
+    const play = () => {
+      videoElement.play().then(() => {
+        if (active) setAutoplayFailed(false);
+      }).catch((error) => {
+        if (active && error.name !== 'AbortError') setAutoplayFailed(true);
+      });
+    };
+    const mobile = window.matchMedia('(max-width: 1023px)');
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!mobile.matches) return;
+      if (entry.intersectionRatio >= 0.35) play();
+      else videoElement.pause();
+    }, { threshold: [0, 0.35] });
+    const sync = () => {
+      observer.disconnect();
+      if (mobile.matches) {
+        videoElement.pause();
+        observer.observe(videoElement);
+      } else play();
+    };
+    sync();
+    mobile.addEventListener('change', sync);
+    return () => {
+      active = false;
+      observer.disconnect();
+      mobile.removeEventListener('change', sync);
+    };
   }, [currentVideo]);
 
   const handlePlay = () => {

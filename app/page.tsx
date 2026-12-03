@@ -8,6 +8,12 @@ import Footer from './components/Footer';
 export default function Home() {
   return (
     <main className="min-h-screen">
+      <script dangerouslySetInnerHTML={{ __html: `if (matchMedia('(max-width: 1023px)').matches && !location.hash) {
+          history.scrollRestoration = 'manual';
+          window.addEventListener('pageshow', function () {
+            if (!location.hash) window.scrollTo({top:0,behavior:'instant'});
+          });
+        }` }} />
       <SiteHeader />
       <HeroSection />
       <ServicesSection />
