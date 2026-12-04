@@ -1,17 +1,31 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import ContactForm from '../components/ContactForm';
+import ReviewsSection from '../components/ReviewsSection';
 import SiteHeader from '../components/SiteHeader';
 import MovingOffer from '../components/MovingOffer';
 import offerStyles from '../components/MovingOffer.module.css';
 
+const title = 'Local Movers Orlando, FL | UMOVEX Moving Company';
+const description = 'Looking for local movers in Orlando, FL? UMOVEX provides reliable residential, apartment, and office moving services with packing, loading, and careful handling.';
+const pageUrl = 'https://umovex.com/local-movers-orlando';
+const crewPhoto = '/work-gallery/umovex26.webp';
+const crewAlt = 'Two UMOVEX movers beside their branded moving truck in front of an apartment building';
+const preview = { url: crewPhoto, width: 960, height: 1280, alt: crewAlt };
+
 export const metadata: Metadata = {
-  title: 'Local Movers Orlando, FL | UMOVEX Moving Company',
-  description:
-    'Looking for local movers in Orlando, FL? UMOVEX provides reliable residential, apartment, and office moving services with packing, loading, and careful handling.',
-  alternates: {
-    canonical: '/local-movers-orlando',
-  },
+  title,
+  description,
+  alternates: { canonical: pageUrl },
+  robots: { index: true, follow: true, 'max-image-preview': 'large' },
+  openGraph: { type: 'website', siteName: 'UMOVEX', title, description, url: pageUrl, images: [preview] },
+  twitter: { card: 'summary_large_image', title, description, images: [preview] },
 };
+
+const workPhotos = [
+  { file: '04-Furniture-protected-with-a-moving-blanket.webp', width: 880, height: 550, alt: 'A tall piece of furniture protected with a quilted moving blanket and wrap', caption: 'Blanket protection' },
+  { file: '05-Furniture-wrapped-for-moving.webp', width: 880, height: 550, alt: 'Furniture wrapped in black stretch film and secured with tape before a move', caption: 'Stretch wrapping' },
+  { file: 'protected-furniture-in-truck.webp', width: 740, height: 740, alt: 'Padded and wrapped furniture stacked inside the moving truck', caption: 'Careful loading' },
+];
 
 const serviceHighlights = [
   'Apartment and house moves',
@@ -51,9 +65,9 @@ const reasons = [
 export default function LocalMoversOrlandoPage() {
   return (
     <main className="min-h-screen bg-white text-gray-900">
-      <SiteHeader dark />
+      <div className="[&>header]:bg-white"><SiteHeader dark /></div>
 
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 px-4 pb-16 pt-28 text-white sm:px-6 lg:px-8 lg:pb-20 lg:pt-32">
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 px-4 pb-16 pt-40 text-white sm:px-6 lg:px-8 lg:pb-20 lg:pt-36">
         <div className="absolute inset-0 opacity-20">
           <div className="absolute -left-16 top-10 h-40 w-40 rounded-full bg-blue-400 blur-3xl"></div>
           <div className="absolute right-0 top-0 h-56 w-56 rounded-full bg-cyan-400 blur-3xl"></div>
@@ -61,8 +75,8 @@ export default function LocalMoversOrlandoPage() {
         </div>
 
         <div className="relative mx-auto max-w-6xl">
-          <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
-            <div>
+          <div className="grid items-center gap-x-12 gap-y-5 lg:grid-cols-[1.15fr_0.85fr]">
+            <div className="lg:col-start-1">
               <p className="mb-3 inline-flex rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-blue-100 backdrop-blur-sm sm:text-sm">
                 UMOVEX Local Moving
               </p>
@@ -77,7 +91,14 @@ export default function LocalMoversOrlandoPage() {
                 loading, and unloading across Orlando and Central Florida.
               </p>
 
-              <div className="mb-8 flex flex-wrap gap-3">
+            </div>
+
+            <img src={crewPhoto} width={960} height={1280} alt={crewAlt}
+              loading="eager" fetchPriority="high"
+              className="w-full rounded-3xl object-cover object-[center_65%] aspect-[4/3] shadow-2xl lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:aspect-[3/4]" />
+
+            <div className="lg:col-start-1">
+              <div className="mb-4 flex flex-wrap gap-2">
                 <span className="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-medium text-white/90 backdrop-blur-sm">
                   Local moving specialists
                 </span>
@@ -103,45 +124,16 @@ export default function LocalMoversOrlandoPage() {
                   Call Now
                 </a>
 
-                <Link
-                  href="/#quote"
+                <a
+                  href="#quote"
                   className="rounded-xl border border-white/20 bg-white/10 px-6 py-4 text-center font-semibold text-white backdrop-blur-sm transition hover:bg-white/15"
                 >
                   Request a Move
-                </Link>
+                </a>
               </div>
             </div>
 
-            <div className="rounded-3xl border border-white/10 bg-white/10 p-6 shadow-2xl backdrop-blur-md sm:p-8">
-              <div className="mb-5 flex items-center gap-2">
-                {[...Array(5)].map((_, i) => (
-                  <span key={i} className="text-2xl text-yellow-400">
-                    ★
-                  </span>
-                ))}
-              </div>
 
-              <h2 className="mb-4 text-2xl font-bold text-white">
-                Orlando Moving Help for Real Life
-              </h2>
-
-              <p className="mb-6 leading-relaxed text-white/80">
-                Whether you are moving from an apartment, condo, townhouse, or
-                home, our team helps make local moving feel easier, clearer, and
-                less stressful.
-              </p>
-
-              <div className="grid gap-3 sm:grid-cols-2">
-                {serviceHighlights.map((item) => (
-                  <div
-                    key={item}
-                    className="rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-sm font-medium text-white/90"
-                  >
-                    {item}
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -202,6 +194,50 @@ export default function LocalMoversOrlandoPage() {
                 transport, loading help, and efficient scheduling.
               </p>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-slate-900 px-4 py-12 text-white sm:px-6 lg:px-8">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-2">
+            <div className="rounded-3xl border border-white/10 bg-white/10 p-6 shadow-2xl backdrop-blur-md sm:p-8">
+              <div className="mb-5 flex items-center gap-2">
+                {[...Array(5)].map((_, i) => (
+                  <span key={i} className="text-2xl text-yellow-400">
+                    ★
+                  </span>
+                ))}
+              </div>
+
+              <h2 className="mb-4 text-2xl font-bold text-white">
+                Orlando Moving Help for Real Life
+              </h2>
+
+              <p className="mb-6 leading-relaxed text-white/80">
+                Whether you are moving from an apartment, condo, townhouse, or
+                home, our team helps make local moving feel easier, clearer, and
+                less stressful.
+              </p>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                {serviceHighlights.map((item) => (
+                  <div
+                    key={item}
+                    className="rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-sm font-medium text-white/90"
+                  >
+                    {item}
+                  </div>
+                ))}
+              </div>
+            </div>
+          <div className="grid grid-cols-2 gap-3">
+            {workPhotos.map((photo, index) => (
+              <figure key={photo.file} className={index === 2 ? 'col-span-2' : ''}>
+                <img src={`/work-gallery/${photo.file}`} alt={photo.alt} width={photo.width} height={photo.height}
+                  loading="lazy" decoding="async" className="aspect-[2/1] w-full rounded-xl object-cover" />
+                <figcaption className="mt-2 text-sm font-medium text-slate-200">{photo.caption}</figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>
@@ -280,18 +316,22 @@ export default function LocalMoversOrlandoPage() {
                   >
                     +1 (407) 557-9119
                   </a>
-                  <Link
-                    href="/#quote"
+                  <a
+                    href="#quote"
                     className="rounded-xl border border-white/15 bg-white/10 px-5 py-3 text-center font-semibold text-white transition hover:bg-white/15"
                   >
                     Request a Move
-                  </Link>
+                  </a>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </section>
+      <ReviewsSection />
+      <div className="bg-slate-50 py-10">
+        <ContactForm />
+      </div>
     </main>
   );
 }
