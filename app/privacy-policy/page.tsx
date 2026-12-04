@@ -1,6 +1,5 @@
 import { serviceMetadata } from "../components/ServicePhotos";
 import SiteHeader from "../components/SiteHeader";
-import Footer from "../components/Footer";
 
 export const metadata = serviceMetadata(
   "/privacy-policy",
@@ -68,7 +67,6 @@ export default function PrivacyPolicyPage() {
           </p>
         </article>
       </main>
-      <Footer />
     </>
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import Footer from "./components/Footer";
 import { Geist, Geist_Mono, Pacifico } from "next/font/google";
 import "./globals.css";
 import { JsonLd, companyId } from "./components/StructuredData";
@@ -235,6 +236,7 @@ export default function RootLayout({
         }} />
 
         {children}
+        <Footer />
       </body>
     </html>
   );

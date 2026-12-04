@@ -6,7 +6,6 @@ import Link from "next/link";
 import SiteHeader from "../components/SiteHeader";
 import MovingOffer from '../components/MovingOffer';
 import offerStyles from '../components/MovingOffer.module.css';
-import Footer from "../components/Footer";
 
 export const metadata = serviceMetadata(
   "/movers-dr-phillips-fl",
@@ -301,7 +300,6 @@ export default function MoversDrPhillipsPage() {
 
       <ReviewsSection />
       <div className="bg-slate-50 py-10"><ContactForm /></div>
-      <Footer />
     </main>
   );
 }
