@@ -1,9 +1,15 @@
+import Link from "next/link";
+
 export default function NotFound() {
-    return (
-      <div className="flex flex-col items-center justify-center h-screen text-center px-4">
-        <h1 className="text-5xl md:text-5xl font-semibold text-gray-100">404</h1>
-        <h1 className="text-2xl md:text-3xl font-semibold mt-6">This page has not been generated</h1>
-        <p className="mt-4 text-xl md:text-2xl text-gray-500">Tell me what you would like on this page</p>
+  return (
+    <main className="flex min-h-screen flex-col items-center justify-center bg-slate-950 px-6 text-center text-white">
+      <p className="mb-4 font-semibold text-blue-300">404 · UMOVEX</p>
+      <h1 className="text-4xl font-bold">Page not found</h1>
+      <p className="my-5 text-slate-200">Explore our Orlando moving services or return to the homepage.</p>
+      <div className="flex flex-wrap justify-center gap-4">
+        <Link href="/#services" className="rounded-xl bg-blue-600 px-5 py-3 font-semibold">Moving services</Link>
+        <Link href="/" className="rounded-xl border border-slate-400 px-5 py-3 font-semibold">Home</Link>
       </div>
-    );
-  }
+    </main>
+  );
+}

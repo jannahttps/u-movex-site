@@ -1,3 +1,4 @@
+import { OrlandoService } from "../components/StructuredData";
 import type { Metadata } from 'next';
 import ContactForm from '../components/ContactForm';
 import ReviewsSection from '../components/ReviewsSection';
@@ -65,6 +66,7 @@ const reasons = [
 export default function LocalMoversOrlandoPage() {
   return (
     <main className="min-h-screen bg-white text-gray-900">
+      <OrlandoService path="/local-movers-orlando" name="Local Movers in Orlando, FL" />
       <div className="[&>header]:bg-white"><SiteHeader dark /></div>
 
       <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 px-4 pb-16 pt-40 text-white sm:px-6 lg:px-8 lg:pb-20 lg:pt-36">

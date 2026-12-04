@@ -1,28 +1,4 @@
 [[redirects]]
-  from = "https://u-movex.com/*"
-  to = "https://umovex.com/:splat"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "https://www.u-movex.com/*"
-  to = "https://umovex.com/:splat"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "http://u-movex.com/*"
-  to = "https://umovex.com/:splat"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "http://www.u-movex.com/*"
-  to = "https://umovex.com/:splat"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/contacts"
   to = "/#contacts"
   status = 301

@@ -2,7 +2,7 @@
 
 A fully responsive website for a moving services company, designed and developed **from scratch**: from concept and UI/UX design to front-end coding, deployment, and Google services integration.  
 
-🌐 **Live demo:** [u-movex.com](https://u-movex.com)  
+🌐 **Live demo:** [umovex.com](https://umovex.com)  
 
 ---
 

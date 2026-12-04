@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Geist, Geist_Mono, Pacifico } from "next/font/google";
 import "./globals.css";
+import { JsonLd, companyId } from "./components/StructuredData";
 
 const pacifico = Pacifico({
   weight: "400",
@@ -38,17 +39,17 @@ export const metadata: Metadata = {
     siteName: "UMOVEX",
     images: [
       {
-        url: "/logo.webp",
-        width: 1200,
-        height: 630,
-        alt: "UMOVEX Logo",
+        url: "/work-gallery/umovex26.webp",
+        width: 960,
+        height: 1280,
+        alt: "UMOVEX movers beside their truck",
       },
     ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Orlando Movers | UMOVEX",
-    images: ["/logo.webp"],
+    images: ["/work-gallery/umovex26.webp"],
   },
 };
 
@@ -100,25 +101,24 @@ export default function RootLayout({
         </Script>
 
         {/* Schema */}
-        <Script id="schema-moving-company" type="application/ld+json">
-          {JSON.stringify({
+        <JsonLd id="schema-moving-company" data={{
             "@context": "https://schema.org",
             "@type": "MovingCompany",
-            "@id": "https://umovex.com/#movingcompany",
+            "@id": companyId,
             name: "UMOVEX",
             alternateName: "U-MOVEX",
             legalName: "MIAXON LLC",
             identifier: "Florida Moving Registration #IM4023",
             url: "https://umovex.com",
             logo: "https://umovex.com/logo.webp",
-            image: ["https://umovex.com/logo.webp"],
+            image: ["https://umovex.com/work-gallery/umovex26.webp"],
             telephone: "+14075579119",
             priceRange: "$$",
             description:
               "Trusted local movers in Orlando, FL specializing in apartment, home, residential, and office moving, with packing, loading, and unloading services.",
             address: {
               "@type": "PostalAddress",
-              streetAddress: "820 Main Lane, Apt 1423",
+              streetAddress: "820 Main Lane",
               addressLocality: "Orlando",
               addressRegion: "FL",
               postalCode: "32801",
@@ -166,13 +166,6 @@ export default function RootLayout({
               "https://www.yelp.com/biz/u-movex-orlando",
               "https://maps.app.goo.gl/qCC1fSjMrVBGvbRa6?g_st=ic"
             ],
-            aggregateRating: {
-              "@type": "AggregateRating",
-              ratingValue: "5.0",
-              reviewCount: "13",
-              bestRating: "5",
-              worstRating: "1",
-            },
             hasOfferCatalog: {
               "@type": "OfferCatalog",
               name: "Moving Services",
@@ -182,6 +175,7 @@ export default function RootLayout({
                   itemOffered: {
                     "@type": "Service",
                     name: "Local Moving",
+                    provider: { "@id": companyId },
                     serviceType: "Local Moving",
                     areaServed: "Orlando, FL",
                   },
@@ -191,6 +185,7 @@ export default function RootLayout({
                   itemOffered: {
                     "@type": "Service",
                     name: "Apartment Moving",
+                    provider: { "@id": companyId },
                     serviceType: "Apartment Moving",
                     areaServed: "Orlando, FL",
                   },
@@ -200,6 +195,7 @@ export default function RootLayout({
                   itemOffered: {
                     "@type": "Service",
                     name: "Home Moving",
+                    provider: { "@id": companyId },
                     serviceType: "Residential Moving",
                     areaServed: "Orlando, FL",
                   },
@@ -209,6 +205,7 @@ export default function RootLayout({
                   itemOffered: {
                     "@type": "Service",
                     name: "Office Moving",
+                    provider: { "@id": companyId },
                     serviceType: "Office Moving",
                     areaServed: "Orlando, FL",
                   },
@@ -218,6 +215,7 @@ export default function RootLayout({
                   itemOffered: {
                     "@type": "Service",
                     name: "Packing Services",
+                    provider: { "@id": companyId },
                     serviceType: "Packing Services",
                     areaServed: "Orlando, FL",
                   },
@@ -227,14 +225,14 @@ export default function RootLayout({
                   itemOffered: {
                     "@type": "Service",
                     name: "Loading and Unloading",
+                    provider: { "@id": companyId },
                     serviceType: "Loading and Unloading",
                     areaServed: "Orlando, FL",
                   },
                 },
               ],
             },
-          })}
-        </Script>
+        }} />
 
         {children}
       </body>
