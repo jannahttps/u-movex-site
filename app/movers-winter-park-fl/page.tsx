@@ -1,27 +1,21 @@
-import type { Metadata } from "next";
-import Script from "next/script";
+import { CrewPortrait, WorkPhotos, serviceMetadata } from "../components/ServicePhotos";
+import ContactForm from "../components/ContactForm";
+import ReviewsSection from "../components/ReviewsSection";
+import { JsonLd, companyId } from "../components/StructuredData";
 import Link from "next/link";
 import SiteHeader from "../components/SiteHeader";
 import MovingOffer from '../components/MovingOffer';
 import offerStyles from '../components/MovingOffer.module.css';
-import Footer from "../components/Footer";
 
-export const metadata: Metadata = {
-  title: "Movers in Winter Park, FL | Apartment & Home Moving | UMOVEX",
-  description:
-    "Looking for reliable movers in Winter Park, FL? UMOVEX provides local apartment, home, and office moving services with packing, loading, and unloading. Fast quotes and no hidden fees.",
-  alternates: {
-    canonical: "https://umovex.com/movers-winter-park-fl",
-  },
-  openGraph: {
+export const metadata = serviceMetadata(
+  "/movers-winter-park-fl",
+  "Movers in Winter Park, FL | Apartment & Home Moving | UMOVEX",
+  "Looking for reliable movers in Winter Park, FL? UMOVEX provides local apartment, home, and office moving services with packing, loading, and unloading. Fast quotes and no hidden fees.",
+  {
     title: "Movers in Winter Park, FL | UMOVEX",
-    description:
-      "Trusted local movers in Winter Park, FL for apartments, homes, and office moves.",
-    url: "https://umovex.com/movers-winter-park-fl",
-    siteName: "UMOVEX",
-    type: "website",
+    description: "Trusted local movers in Winter Park, FL for apartments, homes, and office moves.",
   },
-};
+);
 
 export default function MoversWinterParkPage() {
   const schema = {
@@ -33,18 +27,7 @@ export default function MoversWinterParkPage() {
       "@type": "City",
       name: "Winter Park",
     },
-    provider: {
-      "@type": "MovingCompany",
-      name: "UMOVEX",
-      url: "https://umovex.com",
-      telephone: "+14075579119",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Orlando",
-        addressRegion: "FL",
-        addressCountry: "US",
-      },
-    },
+    provider: { "@id": companyId },
     url: "https://umovex.com/movers-winter-park-fl",
     description:
       "Local movers serving Winter Park, FL with apartment, home, office, packing, loading, and unloading services.",
@@ -52,19 +35,17 @@ export default function MoversWinterParkPage() {
 
   return (
     <main className="min-h-screen bg-white text-slate-900">
-      <SiteHeader dark />
+      <div className="[&>header]:bg-white"><SiteHeader dark /></div>
 
-      <Script id="schema-winter-park-service" type="application/ld+json">
-        {JSON.stringify(schema)}
-      </Script>
+      <JsonLd id="schema-winter-park-service" data={schema} />
 
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 px-4 pb-16 pt-28 text-white sm:px-6 lg:px-8 lg:pb-20 lg:pt-32">
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 px-4 pb-16 pt-40 text-white sm:px-6 lg:px-8 lg:pb-20 lg:pt-36">
         <div className="absolute inset-0 opacity-20">
           <div className="absolute left-0 top-0 h-56 w-56 rounded-full bg-blue-500 blur-3xl" />
           <div className="absolute bottom-0 right-0 h-64 w-64 rounded-full bg-cyan-400 blur-3xl" />
         </div>
 
-        <div className="relative mx-auto max-w-6xl">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-x-12 gap-y-5 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="max-w-3xl">
             <div className="mb-4 inline-flex items-center rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-medium text-white/85 backdrop-blur-sm">
               Winter Park • Local Moving Services
@@ -81,6 +62,16 @@ export default function MoversWinterParkPage() {
               scheduling, our team is ready to help.
             </p>
 
+            <p className="mt-4 max-w-2xl leading-relaxed text-blue-100">
+              We help with apartment moves, home moves, office relocation,
+              packing, loading, unloading, and general local moving support.
+              Whether you are moving into a new apartment near Park Avenue or
+              relocating from a home in the Winter Park area, UMOVEX focuses
+              on efficiency, care, and honest pricing.
+            </p>
+          </div>
+          <CrewPortrait />
+          <div className="lg:col-start-1">
             <div className="my-6 w-full max-w-[412px]">
               <div className={offerStyles.offer}>
                 <MovingOffer />
@@ -95,12 +86,12 @@ export default function MoversWinterParkPage() {
                 Call Now: +1 (407) 557-9119
               </a>
 
-              <Link
-                href="/#quote"
+              <a
+                href="#quote"
                 className="inline-flex items-center justify-center rounded-xl border border-white/20 bg-white/10 px-6 py-3 text-base font-semibold text-white transition hover:bg-white/15"
               >
                 Request a Move
-              </Link>
+              </a>
             </div>
           </div>
         </div>
@@ -120,14 +111,6 @@ export default function MoversWinterParkPage() {
                 private homes, busy streets, and tight access points. Our movers
                 help make the process smoother with careful handling, organized
                 loading, and clear communication from start to finish.
-              </p>
-
-              <p className="mb-5 text-base leading-relaxed text-slate-700">
-                We help with apartment moves, home moves, office relocation,
-                packing, loading, unloading, and general local moving support.
-                Whether you are moving into a new apartment near Park Avenue or
-                relocating from a home in the Winter Park area, UMOVEX focuses
-                on efficiency, care, and honest pricing.
               </p>
 
               <p className="text-base leading-relaxed text-slate-700">
@@ -185,6 +168,10 @@ export default function MoversWinterParkPage() {
                   </p>
                 </div>
               </div>
+            </div>
+
+            <div className="mt-8">
+              <WorkPhotos photos={['wrap', 'truck', 'bed']} />
             </div>
 
             <div className="mt-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
@@ -253,12 +240,12 @@ export default function MoversWinterParkPage() {
                   Call +1 (407) 557-9119
                 </a>
 
-                <Link
-                  href="/#quote"
+                <a
+                  href="#quote"
                   className="flex items-center justify-center rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-base font-semibold text-white transition hover:bg-white/15"
                 >
                   Request a Move
-                </Link>
+                </a>
               </div>
             </div>
 
@@ -298,7 +285,8 @@ export default function MoversWinterParkPage() {
         </div>
       </section>
 
-      <Footer />
+      <ReviewsSection />
+      <div className="bg-slate-50 py-10"><ContactForm /></div>
     </main>
   );
 }

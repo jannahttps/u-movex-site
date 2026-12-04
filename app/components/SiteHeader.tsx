@@ -36,11 +36,16 @@ export default function SiteHeader({ dark = false }: SiteHeaderProps) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    setPreviewToolbar(window.location.hostname.startsWith('deploy-preview-'));
     const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
+    const frame = requestAnimationFrame(() => {
+      setPreviewToolbar(window.location.hostname.startsWith('deploy-preview-'));
+      onScroll();
+    });
     window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
   useEffect(() => {

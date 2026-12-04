@@ -3,7 +3,11 @@ import HeroSection from './components/HeroSection';
 import ServicesSection from './components/ServicesSection';
 import WhyChooseUsSection from './components/WhyChooseUsSection';
 import ReviewsSection from './components/ReviewsSection';
-import Footer from './components/Footer';
+
+export const metadata = {
+  alternates: { canonical: "https://umovex.com/" },
+  robots: { index: true, follow: true, "max-image-preview": "large" as const },
+};
 
 export default function Home() {
   return (
@@ -19,7 +23,6 @@ export default function Home() {
       <ServicesSection />
       <WhyChooseUsSection />
       <ReviewsSection />
-      <Footer />
     </main>
   );
 }

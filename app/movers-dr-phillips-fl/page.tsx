@@ -1,27 +1,21 @@
-import type { Metadata } from "next";
-import Script from "next/script";
+import { CrewPortrait, WorkPhotos, serviceMetadata } from "../components/ServicePhotos";
+import ContactForm from "../components/ContactForm";
+import ReviewsSection from "../components/ReviewsSection";
+import { JsonLd, companyId } from "../components/StructuredData";
 import Link from "next/link";
 import SiteHeader from "../components/SiteHeader";
 import MovingOffer from '../components/MovingOffer';
 import offerStyles from '../components/MovingOffer.module.css';
-import Footer from "../components/Footer";
 
-export const metadata: Metadata = {
-  title: "Movers in Dr. Phillips, FL | Apartment & Home Moving | UMOVEX",
-  description:
-    "Need movers in Dr. Phillips, FL? UMOVEX provides local apartment, home, and office moving services with packing, loading, and unloading. Fast quotes and no hidden fees.",
-  alternates: {
-    canonical: "https://umovex.com/movers-dr-phillips-fl",
-  },
-  openGraph: {
+export const metadata = serviceMetadata(
+  "/movers-dr-phillips-fl",
+  "Movers in Dr. Phillips, FL | Apartment & Home Moving | UMOVEX",
+  "Need movers in Dr. Phillips, FL? UMOVEX provides local apartment, home, and office moving services with packing, loading, and unloading. Fast quotes and no hidden fees.",
+  {
     title: "Movers in Dr. Phillips, FL | UMOVEX",
-    description:
-      "Trusted local movers in Dr. Phillips, FL for apartments, homes, and office moves.",
-    url: "https://umovex.com/movers-dr-phillips-fl",
-    siteName: "UMOVEX",
-    type: "website",
+    description: "Trusted local movers in Dr. Phillips, FL for apartments, homes, and office moves.",
   },
-};
+);
 
 export default function MoversDrPhillipsPage() {
   const schema = {
@@ -34,18 +28,7 @@ export default function MoversDrPhillipsPage() {
       "@type": "Place",
       name: "Dr. Phillips",
     },
-    provider: {
-      "@type": "MovingCompany",
-      name: "UMOVEX",
-      url: "https://umovex.com",
-      telephone: "+14075579119",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Orlando",
-        addressRegion: "FL",
-        addressCountry: "US",
-      },
-    },
+    provider: { "@id": companyId },
     description:
       "Local movers serving Dr. Phillips, FL with apartment, home, and office moving services including packing, loading, and unloading.",
     url: "https://umovex.com/movers-dr-phillips-fl",
@@ -53,19 +36,17 @@ export default function MoversDrPhillipsPage() {
 
   return (
     <main className="min-h-screen bg-white text-slate-900">
-      <SiteHeader dark />
+      <div className="[&>header]:bg-white"><SiteHeader dark /></div>
 
-      <Script id="schema-dr-phillips-service" type="application/ld+json">
-        {JSON.stringify(schema)}
-      </Script>
+      <JsonLd id="schema-dr-phillips-service" data={schema} />
 
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 px-4 pb-16 pt-28 text-white sm:px-6 lg:px-8 lg:pb-20 lg:pt-32">
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 px-4 pb-16 pt-40 text-white sm:px-6 lg:px-8 lg:pb-20 lg:pt-36">
         <div className="absolute inset-0 opacity-20">
           <div className="absolute left-0 top-0 h-56 w-56 rounded-full bg-blue-500 blur-3xl" />
           <div className="absolute bottom-0 right-0 h-64 w-64 rounded-full bg-cyan-400 blur-3xl" />
         </div>
 
-        <div className="relative mx-auto max-w-6xl">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-x-12 gap-y-5 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="max-w-3xl">
             <div className="mb-4 inline-flex items-center rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-medium text-white/85 backdrop-blur-sm">
               Dr. Phillips • Local Moving Services
@@ -82,6 +63,16 @@ export default function MoversDrPhillipsPage() {
               is ready to help.
             </p>
 
+            <p className="mt-4 max-w-2xl leading-relaxed text-blue-100">
+              Dr. Phillips is one of the most popular residential areas near
+              Orlando, and many moves here involve homes, gated communities,
+              upscale apartments, and townhomes. A smooth move often depends on
+              timing, access, careful loading, and a team that stays organized
+              from start to finish.
+            </p>
+          </div>
+          <CrewPortrait />
+          <div className="lg:col-start-1">
             <div className="my-6 w-full max-w-[412px]">
               <div className={offerStyles.offer}>
                 <MovingOffer />
@@ -96,12 +87,12 @@ export default function MoversDrPhillipsPage() {
                 Call Now: +1 (407) 557-9119
               </a>
 
-              <Link
-                href="/#quote"
+              <a
+                href="#quote"
                 className="inline-flex items-center justify-center rounded-xl border border-white/20 bg-white/10 px-6 py-3 text-base font-semibold text-white transition hover:bg-white/15"
               >
                 Request a Move
-              </Link>
+              </a>
             </div>
           </div>
         </div>
@@ -114,14 +105,6 @@ export default function MoversDrPhillipsPage() {
               <h2 className="mb-4 text-2xl font-bold text-slate-900 sm:text-3xl">
                 Local moving services in Dr. Phillips
               </h2>
-
-              <p className="mb-5 text-base leading-relaxed text-slate-700">
-                Dr. Phillips is one of the most popular residential areas near
-                Orlando, and many moves here involve homes, gated communities,
-                upscale apartments, and townhomes. A smooth move often depends on
-                timing, access, careful loading, and a team that stays organized
-                from start to finish.
-              </p>
 
               <p className="mb-5 text-base leading-relaxed text-slate-700">
                 UMOVEX helps customers with apartment moves, home moves, office
@@ -137,6 +120,10 @@ export default function MoversDrPhillipsPage() {
                 quotes, clear scheduling, and practical moving help in Dr. Phillips
                 and nearby Orlando areas.
               </p>
+            </div>
+
+            <div className="mt-8">
+              <WorkPhotos photos={['blanket', 'bed', 'lift']} />
             </div>
 
             <div className="mt-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
@@ -254,12 +241,12 @@ export default function MoversDrPhillipsPage() {
                   Call +1 (407) 557-9119
                 </a>
 
-                <Link
-                  href="/#quote"
+                <a
+                  href="#quote"
                   className="flex items-center justify-center rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-base font-semibold text-white transition hover:bg-white/15"
                 >
                   Request a Move
-                </Link>
+                </a>
               </div>
             </div>
 
@@ -311,7 +298,8 @@ export default function MoversDrPhillipsPage() {
         </div>
       </section>
 
-      <Footer />
+      <ReviewsSection />
+      <div className="bg-slate-50 py-10"><ContactForm /></div>
     </main>
   );
 }

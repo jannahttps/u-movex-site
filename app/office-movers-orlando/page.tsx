@@ -1,17 +1,17 @@
-import type { Metadata } from 'next';
+import { OrlandoService } from "../components/StructuredData";
+import { CrewPortrait, WorkPhotos, serviceMetadata } from '../components/ServicePhotos';
+import ReviewsSection from '../components/ReviewsSection';
+import ContactForm from '../components/ContactForm';
 import Link from 'next/link';
 import SiteHeader from '../components/SiteHeader';
 import MovingOffer from '../components/MovingOffer';
 import offerStyles from '../components/MovingOffer.module.css';
 
-export const metadata: Metadata = {
-  title: 'Office Movers Orlando, FL | UMOVEX Moving Company',
-  description:
-    'Need office movers in Orlando, FL? UMOVEX helps with office relocation, desks, equipment, packing, loading, and organized moving support for businesses across Orlando and Central Florida.',
-  alternates: {
-    canonical: '/office-movers-orlando',
-  },
-};
+export const metadata = serviceMetadata(
+  '/office-movers-orlando',
+  'Office Movers Orlando, FL | UMOVEX Moving Company',
+  'Need office movers in Orlando, FL? UMOVEX helps with office relocation, desks, equipment, packing, loading, and organized moving support for businesses across Orlando and Central Florida.',
+);
 
 const officeHighlights = [
   'Office relocation in Orlando',
@@ -51,9 +51,10 @@ const serviceAreas = [
 export default function OfficeMoversOrlandoPage() {
   return (
     <main className="min-h-screen bg-white text-gray-900">
-      <SiteHeader dark />
+      <OrlandoService path="/office-movers-orlando" name="Office Movers in Orlando, FL" />
+      <div className="[&>header]:bg-white"><SiteHeader dark /></div>
 
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 px-4 pb-16 pt-28 text-white sm:px-6 lg:px-8 lg:pb-20 lg:pt-32">
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 px-4 pb-16 pt-40 text-white sm:px-6 lg:px-8 lg:pb-20 lg:pt-36">
         <div className="absolute inset-0 opacity-20">
           <div className="absolute -left-16 top-10 h-40 w-40 rounded-full bg-blue-400 blur-3xl"></div>
           <div className="absolute right-0 top-0 h-56 w-56 rounded-full bg-cyan-400 blur-3xl"></div>
@@ -61,7 +62,7 @@ export default function OfficeMoversOrlandoPage() {
         </div>
 
         <div className="relative mx-auto max-w-6xl">
-          <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
+          <div className="grid items-center gap-x-12 gap-y-5 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
               <p className="mb-3 inline-flex rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-blue-100 backdrop-blur-sm sm:text-sm">
                 UMOVEX Office Moving
@@ -77,6 +78,14 @@ export default function OfficeMoversOrlandoPage() {
                 and organized moving support for businesses across Central Florida.
               </p>
 
+              <p className="mb-6 leading-relaxed text-white/80">
+                Business moves often require scheduling, coordination, and
+                careful handling of workspaces, furniture, and office items. We
+                help keep that process simple and manageable.
+              </p>
+            </div>
+            <CrewPortrait />
+            <div className="lg:col-start-1">
               <div className="mb-8 flex flex-wrap gap-3">
                 <span className="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-medium text-white/90 backdrop-blur-sm">
                   Office moving specialists
@@ -90,6 +99,7 @@ export default function OfficeMoversOrlandoPage() {
               </div>
 
               <div className="my-6 w-full max-w-[412px]">
+                <p className="mb-3 text-sm leading-relaxed text-blue-100">Standard moving rate for two movers and a truck. Tell us about your workstations, equipment and access so we can estimate your office move.</p>
                 <div className={offerStyles.offer}>
                   <MovingOffer />
                 </div>
@@ -103,45 +113,16 @@ export default function OfficeMoversOrlandoPage() {
                   Call Now
                 </a>
 
-                <Link
-                  href="/#quote"
+                <a
+                  href="#quote"
                   className="rounded-xl border border-white/20 bg-white/10 px-6 py-4 text-center font-semibold text-white backdrop-blur-sm transition hover:bg-white/15"
                 >
                   Request a Move
-                </Link>
+                </a>
               </div>
             </div>
 
-            <div className="rounded-3xl border border-white/10 bg-white/10 p-6 shadow-2xl backdrop-blur-md sm:p-8">
-              <div className="mb-5 flex items-center gap-2">
-                {[...Array(5)].map((_, i) => (
-                  <span key={i} className="text-2xl text-yellow-400">
-                    ★
-                  </span>
-                ))}
-              </div>
 
-              <h2 className="mb-4 text-2xl font-bold text-white">
-                Office Moves Need Clear Organization
-              </h2>
-
-              <p className="mb-6 leading-relaxed text-white/80">
-                Business moves often require scheduling, coordination, and
-                careful handling of workspaces, furniture, and office items. We
-                help keep that process simple and manageable.
-              </p>
-
-              <div className="grid gap-3 sm:grid-cols-2">
-                {officeHighlights.map((item) => (
-                  <div
-                    key={item}
-                    className="rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-sm font-medium text-white/90"
-                  >
-                    {item}
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -182,6 +163,38 @@ export default function OfficeMoversOrlandoPage() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="bg-slate-900 px-4 py-12 text-white sm:px-6 lg:px-8">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-2">
+            <div className="rounded-3xl border border-white/10 bg-white/10 p-6 shadow-2xl backdrop-blur-md sm:p-8">
+              <div className="mb-5 flex items-center gap-2">
+                {[...Array(5)].map((_, i) => (
+                  <span key={i} className="text-2xl text-yellow-400">
+                    ★
+                  </span>
+                ))}
+              </div>
+
+              <h2 className="mb-4 text-2xl font-bold text-white">
+                Office Moves Need Clear Organization
+              </h2>
+
+
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                {officeHighlights.map((item) => (
+                  <div
+                    key={item}
+                    className="rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-sm font-medium text-white/90"
+                  >
+                    {item}
+                  </div>
+                ))}
+              </div>
+            </div>
+          <WorkPhotos photos={['truck', 'lift', 'blanket']} />
         </div>
       </section>
 
@@ -227,12 +240,12 @@ export default function OfficeMoversOrlandoPage() {
                 >
                   +1 (407) 557-9119
                 </a>
-                <Link
-                  href="/#quote"
+                <a
+                  href="#quote"
                   className="rounded-xl border border-gray-300 bg-white px-5 py-3 text-center font-semibold text-gray-800 transition hover:bg-gray-50"
                 >
                   Request a Move
-                </Link>
+                </a>
               </div>
             </div>
           </div>
@@ -294,6 +307,8 @@ export default function OfficeMoversOrlandoPage() {
           </div>
         </div>
       </section>
+      <ReviewsSection />
+      <div className="bg-slate-50 py-10"><ContactForm /></div>
     </main>
   );
 }
