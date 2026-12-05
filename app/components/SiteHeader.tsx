@@ -104,7 +104,7 @@ export default function SiteHeader({ dark = false }: SiteHeaderProps) {
           </nav>
 
           <div className="flex shrink-0 items-center gap-2 justify-self-end">
-            <MoveRequestLink className="hidden lg:inline-flex rounded-xl bg-blue-600 px-3 py-2 text-sm font-semibold whitespace-nowrap text-white hover:bg-blue-700">Request a Move</MoveRequestLink>
+            <Link href="/get-a-quote" className="hidden lg:inline-flex rounded-xl bg-blue-600 px-3 py-2 text-sm font-semibold whitespace-nowrap text-white hover:bg-blue-700">Get a Free Quote</Link>
             <div className="hidden justify-items-stretch gap-1 lg:grid">
               <a href="tel:+14075579119" className={`flex items-center justify-center gap-2.5 rounded-2xl px-4 py-2.5 text-base font-bold whitespace-nowrap ${desktopPhoneClasses} motion-safe:transition motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-[1.025] hover:shadow-lg motion-safe:active:scale-[0.98]`}>
                 <Phone size={20} aria-hidden="true" /> +1 (407) 557-9119
@@ -154,12 +154,13 @@ export default function SiteHeader({ dark = false }: SiteHeaderProps) {
         <div className="p-6 space-y-4">
           <Link href="/" onClick={() => setOpen(false)} className="block">
             <img
-              src="/logo.png"
+              src="/logo.webp"
               alt="UMOVEX Orlando Movers"
               className="h-14 w-auto max-w-[270px] object-contain mb-6"
             />
           </Link>
 
+          <Link href="/get-a-quote" onClick={() => setOpen(false)} className="block font-semibold text-blue-700">Get a Free Quote</Link>
           {navigation.map(([href, label]) => (
             <Link key={href} href={href} onClick={() => setOpen(false)} className="block font-semibold text-slate-900">
               {label}

@@ -5,7 +5,7 @@ import { ArrowRight, Box, Building2, House, Laptop } from 'lucide-react';
 import WorkGallery from './WorkGallery';
 import styles from './ServicesSection.module.css';
 
-const coverPhoto = '03-UMOVEX-crew-beside-the-moving-truck.webp';
+const coverPhoto = 'umovex26.webp';
 
 const services = [
   { title: 'Local', detail: 'Moves', href: '/local-movers-orlando', Icon: House },
@@ -16,7 +16,7 @@ const services = [
 
 export default function ServicesSection() {
   const photos = readdirSync(path.join(process.cwd(), 'public/work-gallery'), { withFileTypes: true })
-    .filter(entry => entry.isFile() && /\.(webp|avif|jpe?g|png)$/i.test(entry.name))
+    .filter(entry => entry.isFile() && entry.name !== '03-UMOVEX-crew-beside-the-moving-truck.webp' && /\.(webp|avif|jpe?g|png)$/i.test(entry.name))
     .map(entry => entry.name)
     .sort((a, b) => {
       if (a === b) return 0;
@@ -26,7 +26,7 @@ export default function ServicesSection() {
     })
     .map(name => ({
       src: '/work-gallery/' + encodeURIComponent(name),
-      alt: name.replace(/\.[^.]+$/, '').replace(/^\d+[-_ ]*/, '').replace(/[-_]+/g, ' '),
+      alt: name === coverPhoto ? 'Two UMOVEX movers beside their branded moving truck' : name.replace(/\.[^.]+$/, '').replace(/^\d+[-_ ]*/, '').replace(/[-_]+/g, ' '),
     }));
 
   return (
@@ -46,6 +46,7 @@ export default function ServicesSection() {
           </Link>
         ))}
       </nav>
+      <p className={styles.intro}>Reliable local movers in Orlando for apartments, homes, and offices. Professional, efficient and stress-free moving throughout Central Florida.</p>
     </section>
   );
 }

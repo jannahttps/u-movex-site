@@ -1,4 +1,5 @@
-import { OrlandoService } from "../components/StructuredData";
+import Link from 'next/link';
+import { OrlandoService, BreadcrumbData } from "../components/StructuredData";
 import type { Metadata } from 'next';
 import ContactForm from '../components/ContactForm';
 import ReviewsSection from '../components/ReviewsSection';
@@ -66,6 +67,7 @@ const reasons = [
 export default function LocalMoversOrlandoPage() {
   return (
     <main className="min-h-screen bg-white text-gray-900">
+      <BreadcrumbData path="/local-movers-orlando" name="Local Movers in Orlando, FL" />
       <OrlandoService path="/local-movers-orlando" name="Local Movers in Orlando, FL" />
       <div className="[&>header]:bg-white"><SiteHeader dark /></div>
 
@@ -318,12 +320,12 @@ export default function LocalMoversOrlandoPage() {
                   >
                     +1 (407) 557-9119
                   </a>
-                  <a
-                    href="#quote"
+                  <Link
+                    href="/get-a-quote"
                     className="rounded-xl border border-white/15 bg-white/10 px-5 py-3 text-center font-semibold text-white transition hover:bg-white/15"
                   >
-                    Request a Move
-                  </a>
+                    Get a Free Quote
+                  </Link>
                 </div>
               </div>
             </div>

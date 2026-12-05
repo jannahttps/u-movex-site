@@ -1,7 +1,7 @@
 import { CrewPortrait, WorkPhotos, serviceMetadata } from "../components/ServicePhotos";
 import ContactForm from "../components/ContactForm";
 import ReviewsSection from "../components/ReviewsSection";
-import { JsonLd, companyId } from "../components/StructuredData";
+import { JsonLd, companyId, BreadcrumbData } from "../components/StructuredData";
 import Link from "next/link";
 import SiteHeader from "../components/SiteHeader";
 import MovingOffer from '../components/MovingOffer';
@@ -35,6 +35,7 @@ export default function MoversWinterParkPage() {
 
   return (
     <main className="min-h-screen bg-white text-slate-900">
+      <BreadcrumbData path="/movers-winter-park-fl" name="Movers in Winter Park, FL" />
       <div className="[&>header]:bg-white"><SiteHeader dark /></div>
 
       <JsonLd id="schema-winter-park-service" data={schema} />
@@ -240,12 +241,12 @@ export default function MoversWinterParkPage() {
                   Call +1 (407) 557-9119
                 </a>
 
-                <a
-                  href="#quote"
+                <Link
+                  href="/get-a-quote"
                   className="flex items-center justify-center rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-base font-semibold text-white transition hover:bg-white/15"
                 >
-                  Request a Move
-                </a>
+                  Get a Free Quote
+                </Link>
               </div>
             </div>
 

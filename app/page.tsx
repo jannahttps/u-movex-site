@@ -1,3 +1,4 @@
+import { companyId, JsonLd } from "./components/StructuredData";
 import SiteHeader from './components/SiteHeader';
 import HeroSection from './components/HeroSection';
 import ServicesSection from './components/ServicesSection';
@@ -18,6 +19,16 @@ export default function Home() {
             if (!location.hash) window.scrollTo({top:0,behavior:'instant'});
           });
         }` }} />
+      <JsonLd id="schema-website" data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "WebSite", "@id": "https://umovex.com/#website", url: "https://umovex.com/",
+            name: "UMOVEX", alternateName: "U-MOVEX", publisher: { "@id": companyId } },
+          { "@type": "WebPage", "@id": "https://umovex.com/#webpage", url: "https://umovex.com/",
+            isPartOf: { "@id": "https://umovex.com/#website" }, about: { "@id": companyId },
+            primaryImageOfPage: { "@type": "ImageObject", contentUrl: "https://umovex.com/work-gallery/umovex26.webp", width: 960, height: 1280 } },
+        ],
+      }} />
       <SiteHeader />
       <HeroSection />
       <ServicesSection />

@@ -1,3 +1,4 @@
+import { BreadcrumbData } from "../components/StructuredData";
 import { serviceMetadata } from "../components/ServicePhotos";
 import SiteHeader from "../components/SiteHeader";
 
@@ -12,6 +13,7 @@ export default function PrivacyPolicyPage() {
     <>
       <div className="[&>header]:bg-white"><SiteHeader dark /></div>
       <main className="bg-slate-50 px-4 pb-16 pt-40 text-slate-800">
+      <BreadcrumbData path="/privacy-policy" name="Privacy Policy" />
         <article className="mx-auto max-w-3xl rounded-3xl bg-white p-6 leading-relaxed shadow-sm sm:p-10 [&_ul]:list-disc [&_a]:text-blue-700">
           <h1 style={{ fontSize: 32, fontWeight: 700, marginBottom: 12 }}>Privacy Policy</h1>
           <p style={{ marginBottom: 24 }}>Last updated: September, 2025</p>

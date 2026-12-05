@@ -40,7 +40,13 @@ export default function VideoCarousel() {
     if (!videoElement) return;
 
     let active = true;
+    const attach = () => {
+      if (!videoElement.hasAttribute('src') && videoElement.dataset.src) {
+        videoElement.src = videoElement.dataset.src;
+      }
+    };
     const play = () => {
+      attach();
       videoElement.play().then(() => {
         if (active) setAutoplayFailed(false);
       }).catch((error) => {
@@ -53,10 +59,18 @@ export default function VideoCarousel() {
       if (entry.intersectionRatio >= 0.35) play();
       else videoElement.pause();
     }, { threshold: [0, 0.35] });
+    const nearby = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        attach();
+        nearby.disconnect();
+      }
+    }, { rootMargin: '200px 0px' });
     const sync = () => {
+      nearby.disconnect();
       observer.disconnect();
       if (mobile.matches) {
         videoElement.pause();
+        nearby.observe(videoElement);
         observer.observe(videoElement);
       } else play();
     };
@@ -64,6 +78,7 @@ export default function VideoCarousel() {
     mobile.addEventListener('change', sync);
     return () => {
       active = false;
+      nearby.disconnect();
       observer.disconnect();
       mobile.removeEventListener('change', sync);
     };
@@ -79,7 +94,7 @@ export default function VideoCarousel() {
         <video
           key={videos[currentVideo].src}
           ref={videoRef}
-          src={videos[currentVideo].src}
+          data-src={videos[currentVideo].src}
           controls
           loop
           playsInline

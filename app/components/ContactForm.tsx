@@ -2,9 +2,7 @@
 
 import { useRef, useState } from "react";
 import { User, Phone, Mail, MapPin, Calendar, House, MessageSquare, Contact } from 'lucide-react';
-import PromoTimer from "./PromoTimer";
 
-const SHOW_PROMO_TIMER = false;
 
 type FormState = {
   fullName: string;
@@ -240,7 +238,6 @@ export default function ContactForm() {
       id="quote" tabIndex={-1} aria-label="Request a move" className="outline-none scroll-mt-12 mx-auto my-6 w-full max-w-4xl px-4 sm:px-6"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
-      {SHOW_PROMO_TIMER && <PromoTimer />}
 
       <div className="mx-auto w-full max-w-2xl rounded-2xl bg-white p-4 shadow-2xl sm:p-6 md:p-8">
         <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>

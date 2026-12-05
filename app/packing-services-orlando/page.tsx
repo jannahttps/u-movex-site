@@ -1,4 +1,4 @@
-import { OrlandoService } from "../components/StructuredData";
+import { OrlandoService, BreadcrumbData } from "../components/StructuredData";
 import { CrewPortrait, WorkPhotos, serviceMetadata } from '../components/ServicePhotos';
 import ReviewsSection from '../components/ReviewsSection';
 import ContactForm from '../components/ContactForm';
@@ -51,6 +51,7 @@ const serviceAreas = [
 export default function PackingServicesOrlandoPage() {
   return (
     <main className="min-h-screen bg-white text-gray-900">
+      <BreadcrumbData path="/packing-services-orlando" name="Packing Services in Orlando, FL" />
       <OrlandoService path="/packing-services-orlando" name="Packing Services in Orlando, FL" />
       <div className="[&>header]:bg-white"><SiteHeader dark /></div>
 
@@ -240,12 +241,12 @@ export default function PackingServicesOrlandoPage() {
                 >
                   +1 (407) 557-9119
                 </a>
-                <a
-                  href="#quote"
+                <Link
+                  href="/get-a-quote"
                   className="rounded-xl border border-gray-300 bg-white px-5 py-3 text-center font-semibold text-gray-800 transition hover:bg-gray-50"
                 >
-                  Request a Move
-                </a>
+                  Get a Free Quote
+                </Link>
               </div>
             </div>
           </div>

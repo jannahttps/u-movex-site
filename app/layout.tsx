@@ -28,14 +28,15 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  icons: { icon: "/favicon.ico" },
   metadataBase: new URL("https://umovex.com"),
-  title: "Orlando Movers | Apartment & Home Moving | UMOVEX",
+  title: "Orlando Movers | Local Moving Company | UMOVEX",
   description:
-    "Trusted local movers in Orlando, FL. UMOVEX specializes in apartment, home, and residential moving, with office moving services also available.",
+    "Affordable Orlando movers — $150/hour for 2 professional movers and a truck. Licensed & insured. No hidden fees.",
   openGraph: {
-    title: "Orlando Movers | Apartment & Home Moving | UMOVEX",
+    title: "Orlando Movers | Local Moving Company | UMOVEX",
     description:
-      "Reliable local movers in Orlando, FL for apartments and homes.",
+      "Affordable Orlando movers — $150/hour for 2 professional movers and a truck. Licensed & insured. No hidden fees.",
     url: "https://umovex.com",
     siteName: "UMOVEX",
     images: [
@@ -49,7 +50,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Orlando Movers | UMOVEX",
+    description: "Affordable Orlando movers — $150/hour for 2 professional movers and a truck. Licensed & insured. No hidden fees.",
+    title: "Orlando Movers | Local Moving Company | UMOVEX",
     images: ["/work-gallery/umovex26.webp"],
   },
 };
@@ -164,7 +166,7 @@ export default function RootLayout({
               "https://www.facebook.com/profile.php?id=61576221543424",
               "https://www.tiktok.com/@umovex",
               "https://youtube.com/@daniil-v6g8r?si=Wjmdpk4nXguuLggQ",
-              "https://www.yelp.com/biz/u-movex-orlando",
+              "https://www.yelp.com/biz/u-movex-orlando-2",
               "https://maps.app.goo.gl/qCC1fSjMrVBGvbRa6?g_st=ic"
             ],
             hasOfferCatalog: {

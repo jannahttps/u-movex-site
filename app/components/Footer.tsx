@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { Star } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -29,27 +28,7 @@ export default function Footer() {
               </a>
             </div>
 
-            <div className="mt-5 flex flex-col gap-3">
-              <a
-                href="https://maps.app.goo.gl/qCC1fSjMrVBGvbRa6?g_st=ic"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm text-gray-300 hover:text-white"
-              >
-                <Star className="h-4 w-4 text-blue-400" />
-                Google Reviews
-              </a>
-
-              <a
-                href="https://www.yelp.com/biz/u-movex-orlando#reviews"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm text-gray-300 hover:text-white"
-              >
-                <Star className="h-4 w-4 text-red-400" />
-                Yelp Reviews
-              </a>
-            </div>
+            <Link href="/get-a-quote" className="mt-5 inline-block font-semibold text-blue-300 hover:underline">Get a Free Quote</Link>
           </div>
 
           {/* SERVICES */}
