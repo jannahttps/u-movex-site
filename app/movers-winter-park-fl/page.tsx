@@ -10,10 +10,10 @@ import offerStyles from '../components/MovingOffer.module.css';
 export const metadata = serviceMetadata(
   "/movers-winter-park-fl",
   "Movers in Winter Park, FL | Apartment & Home Moving | UMOVEX",
-  "Looking for reliable movers in Winter Park, FL? UMOVEX provides local apartment, home, and office moving services with packing, loading, and unloading. Fast quotes and no hidden fees.",
+  "Affordable movers in Winter Park, FL — $150/hour for 2 professional movers and a truck. Licensed & insured. 2-hour minimum. No deposit or hidden fees.",
   {
     title: "Movers in Winter Park, FL | UMOVEX",
-    description: "Trusted local movers in Winter Park, FL for apartments, homes, and office moves.",
+    description: "Affordable movers in Winter Park, FL — $150/hour for 2 professional movers and a truck. Licensed & insured. 2-hour minimum. No deposit or hidden fees.",
   },
 );
 

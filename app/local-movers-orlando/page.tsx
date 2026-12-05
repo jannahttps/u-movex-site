@@ -8,7 +8,7 @@ import MovingOffer from '../components/MovingOffer';
 import offerStyles from '../components/MovingOffer.module.css';
 
 const title = 'Local Movers Orlando, FL | UMOVEX Moving Company';
-const description = 'Looking for local movers in Orlando, FL? UMOVEX provides reliable residential, apartment, and office moving services with packing, loading, and careful handling.';
+const description = 'Reliable local movers in Orlando for homes, apartments and offices. $150/hour for 2 movers and a truck. Licensed & insured. 2-hour minimum. No hidden fees.';
 const pageUrl = 'https://umovex.com/local-movers-orlando';
 const crewPhoto = '/work-gallery/umovex26.webp';
 const crewAlt = 'Two UMOVEX movers beside their branded moving truck in front of an apartment building';

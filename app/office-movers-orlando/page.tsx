@@ -10,7 +10,7 @@ import offerStyles from '../components/MovingOffer.module.css';
 export const metadata = serviceMetadata(
   '/office-movers-orlando',
   'Office Movers Orlando, FL | UMOVEX Moving Company',
-  'Need office movers in Orlando, FL? UMOVEX helps with office relocation, desks, equipment, packing, loading, and organized moving support for businesses across Orlando and Central Florida.',
+  'Professional office movers in Orlando for businesses of all sizes. Furniture disassembly and reassembly. Licensed & insured. Get a free moving quote.',
 );
 
 const officeHighlights = [

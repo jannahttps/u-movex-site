@@ -10,7 +10,7 @@ import offerStyles from '../components/MovingOffer.module.css';
 export const metadata = serviceMetadata(
   '/packing-services-orlando',
   'Packing Services Orlando, FL | UMOVEX Moving Company',
-  'Need packing services in Orlando, FL? UMOVEX helps with professional packing, wrapping, moving boxes, fragile item protection, loading, and careful moving support across Orlando and Central Florida.',
+  'Professional packing services in Orlando. Careful packing of fragile items, furniture and household belongings. Licensed & insured. Get a free quote.',
 );
 
 const packingHighlights = [

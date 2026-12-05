@@ -10,10 +10,10 @@ import offerStyles from '../components/MovingOffer.module.css';
 export const metadata = serviceMetadata(
   "/movers-downtown-orlando-fl",
   "Movers in Downtown Orlando, FL | Apartment & Home Moving | UMOVEX",
-  "Need movers in Downtown Orlando, FL? UMOVEX provides local apartment, home, and office moving services with packing, loading, and unloading. Fast quotes and no hidden fees.",
+  "Reliable Downtown Orlando movers for apartments, condos and offices. $150/hour for 2 movers and a truck. Licensed & insured. 2-hour minimum. No hidden fees.",
   {
     title: "Movers in Downtown Orlando, FL | UMOVEX",
-    description: "Trusted local movers in Downtown Orlando, FL for apartments, homes, and office moves.",
+    description: "Reliable Downtown Orlando movers for apartments, condos and offices. $150/hour for 2 movers and a truck. Licensed & insured. 2-hour minimum. No hidden fees.",
   },
 );
 

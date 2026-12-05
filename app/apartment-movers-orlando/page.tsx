@@ -10,7 +10,7 @@ import offerStyles from '../components/MovingOffer.module.css';
 export const metadata = serviceMetadata(
   '/apartment-movers-orlando',
   'Apartment Movers Orlando, FL | UMOVEX Moving Company',
-  'Need apartment movers in Orlando, FL? UMOVEX helps with apartment moving, stairs, elevators, packing, loading, and careful transportation across Orlando and Central Florida.',
+  'Professional apartment movers in Orlando. Stairs, elevators and furniture protection. $150/hour for 2 movers and a truck. 2-hour minimum. No hidden fees.',
 );
 
 const apartmentHighlights = [

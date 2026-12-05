@@ -7,7 +7,7 @@ import { BreadcrumbData } from "../components/StructuredData";
 export const metadata = serviceMetadata(
   "/get-a-quote",
   "Get a Free Moving Quote in Orlando, FL | UMOVEX",
-  "Request your moving estimate online. Tell UMOVEX your moving date, addresses and home size to get a free quote for your Orlando move.",
+  "Get a free moving quote from UMOVEX. Orlando movers at $150/hour for 2 professional movers and a truck. 2-hour minimum. No deposit or hidden fees.",
 );
 
 export default function QuotePage() {

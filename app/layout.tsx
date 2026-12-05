@@ -32,11 +32,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://umovex.com"),
   title: "Orlando Movers | Local Moving Company | UMOVEX",
   description:
-    "Affordable Orlando movers — $150/hour for 2 professional movers and a truck. Licensed & insured. No hidden fees.",
+    "Affordable Orlando movers — $150/hour for 2 professional movers and a 22-foot truck. Licensed & insured. 2-hour minimum. No deposit or hidden fees.",
   openGraph: {
     title: "Orlando Movers | Local Moving Company | UMOVEX",
     description:
-      "Affordable Orlando movers — $150/hour for 2 professional movers and a truck. Licensed & insured. No hidden fees.",
+      "Affordable Orlando movers — $150/hour for 2 professional movers and a 22-foot truck. Licensed & insured. 2-hour minimum. No deposit or hidden fees.",
     url: "https://umovex.com",
     siteName: "UMOVEX",
     images: [
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    description: "Affordable Orlando movers — $150/hour for 2 professional movers and a truck. Licensed & insured. No hidden fees.",
+    description: "Affordable Orlando movers — $150/hour for 2 professional movers and a 22-foot truck. Licensed & insured. 2-hour minimum. No deposit or hidden fees.",
     title: "Orlando Movers | Local Moving Company | UMOVEX",
     images: ["/work-gallery/umovex26.webp"],
   },

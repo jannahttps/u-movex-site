@@ -10,10 +10,10 @@ import offerStyles from '../components/MovingOffer.module.css';
 export const metadata = serviceMetadata(
   "/movers-dr-phillips-fl",
   "Movers in Dr. Phillips, FL | Apartment & Home Moving | UMOVEX",
-  "Need movers in Dr. Phillips, FL? UMOVEX provides local apartment, home, and office moving services with packing, loading, and unloading. Fast quotes and no hidden fees.",
+  "Professional movers in Dr. Phillips, FL, for homes and apartments. $150/hour for 2 movers and a truck. Licensed & insured. 2-hour minimum. No hidden fees.",
   {
     title: "Movers in Dr. Phillips, FL | UMOVEX",
-    description: "Trusted local movers in Dr. Phillips, FL for apartments, homes, and office moves.",
+    description: "Professional movers in Dr. Phillips, FL, for homes and apartments. $150/hour for 2 movers and a truck. Licensed & insured. 2-hour minimum. No hidden fees.",
   },
 );
 
