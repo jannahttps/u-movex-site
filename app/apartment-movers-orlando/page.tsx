@@ -10,7 +10,7 @@ import offerStyles from '../components/MovingOffer.module.css';
 export const metadata = serviceMetadata(
   '/apartment-movers-orlando',
   'Apartment Movers Orlando, FL | UMOVEX Moving Company',
-  'Professional apartment movers in Orlando. Stairs, elevators and furniture protection. $150/hour for 2 movers and a truck. 2-hour minimum. No hidden fees.',
+  'Affordable apartment movers in Orlando — $150/hour for 2 movers and a 22-foot truck. Licensed & insured. 2-hour minimum. No deposit or hidden fees.',
 );
 
 const apartmentHighlights = [
@@ -74,9 +74,7 @@ export default function ApartmentMoversOrlandoPage() {
               </h1>
 
               <p className="mb-6 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">
-                Looking for reliable apartment movers in Orlando? UMOVEX helps
-                with apartment moving, packing, loading, unloading, and careful
-                transportation for renters, families, and busy professionals.
+                UMOVEX provides affordable apartment moving services in Orlando, FL. Get 2 professional movers and a 22-foot truck for $150/hour, with a 2-hour minimum. We are licensed and insured, with no deposit or hidden fees. Our team handles stairs, elevators, packing, loading, unloading, and furniture protection.
               </p>
 
               <p className="mb-6 leading-relaxed text-white/80">
