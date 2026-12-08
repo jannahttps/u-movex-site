@@ -10,7 +10,17 @@ const benefits = [
   { title: 'Flexible Scheduling for Busy Orlando Clients', Icon: Calendar },
 ];
 
-export default function WhyChooseUsSection() {
+type Props = {
+  label?: string;
+  heading?: React.ReactNode;
+  children?: React.ReactNode;
+};
+
+export default function WhyChooseUsSection({
+  label = 'Why Clients Choose Us',
+  heading = <>Why Choose UMOVEX for Your <span>Orlando Move</span></>,
+  children,
+}: Props) {
   return (
     <section id="why-choose-us" aria-labelledby="why-heading" className={styles.section}>
       <div className={styles.photo}>
@@ -19,9 +29,9 @@ export default function WhyChooseUsSection() {
       </div>
       <div className={styles.content}>
         <header>
-          <p className={styles.label}>Why Clients Choose Us</p>
-          <h2 id="why-heading">Why Choose UMOVEX for Your <span>Orlando Move</span></h2>
-          <p className={styles.intro}>We focus on what matters most during a move: clear communication, careful handling, reliable scheduling, and professional service.</p>
+          <p className={styles.label}>{label}</p>
+          <h2 id="why-heading">{heading}</h2>
+          {children ?? <p className={styles.intro}>We focus on what matters most during a move: clear communication, careful handling, reliable scheduling, and professional service.</p>}
         </header>
         <ul className={styles.grid}>
           {benefits.map(({ title, Icon }) => (

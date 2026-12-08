@@ -14,7 +14,7 @@ const services = [
   { title: 'Office', detail: 'Moving', href: '/office-movers-orlando', Icon: Laptop },
 ];
 
-export default function ServicesSection() {
+export function MovingWorkGallery() {
   const photos = readdirSync(path.join(process.cwd(), 'public/work-gallery'), { withFileTypes: true })
     .filter(entry => entry.isFile() && entry.name !== '03-UMOVEX-crew-beside-the-moving-truck.webp' && /\.(webp|avif|jpe?g|png)$/i.test(entry.name))
     .map(entry => entry.name)
@@ -29,6 +29,10 @@ export default function ServicesSection() {
       alt: name === coverPhoto ? 'Two UMOVEX movers beside their branded moving truck' : name.replace(/\.[^.]+$/, '').replace(/^\d+[-_ ]*/, '').replace(/[-_]+/g, ' '),
     }));
 
+  return <WorkGallery photos={photos} />;
+}
+
+export default function ServicesSection() {
   return (
     <section id="services" aria-labelledby="services-heading" className={styles.section}>
       <header className={styles.header}>
@@ -36,7 +40,7 @@ export default function ServicesSection() {
         <h2 id="services-heading">Professional Moving Services in Orlando, FL</h2>
         <p className={styles.intro}>From local residential moves to apartment relocation, office moving, and packing help, UMOVEX provides clear, reliable moving solutions designed to keep your move organized and stress-free.</p>
       </header>
-      <WorkGallery photos={photos} />
+      <MovingWorkGallery />
       <nav className={styles.services} aria-label="Explore moving services">
         {services.map(({ title, detail, href, Icon }) => (
           <Link href={href} key={href} className={styles.link}>

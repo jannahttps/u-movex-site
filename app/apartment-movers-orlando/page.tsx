@@ -1,3 +1,6 @@
+import { MovingWorkGallery } from '../components/ServicesSection';
+import WhyChooseUsSection from '../components/WhyChooseUsSection';
+import ApartmentVideo from './ApartmentVideo';
 import { OrlandoService, BreadcrumbData } from "../components/StructuredData";
 import { CrewPortrait, WorkPhotos, serviceMetadata } from '../components/ServicePhotos';
 import ReviewsSection from '../components/ReviewsSection';
@@ -55,54 +58,22 @@ export default function ApartmentMoversOrlandoPage() {
       <OrlandoService path="/apartment-movers-orlando" name="Apartment Movers in Orlando, FL" />
       <div className="[&>header]:bg-white"><SiteHeader dark /></div>
 
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 px-4 pb-16 pt-40 text-white sm:px-6 lg:px-8 lg:pb-20 lg:pt-36">
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute -left-16 top-10 h-40 w-40 rounded-full bg-blue-400 blur-3xl"></div>
-          <div className="absolute right-0 top-0 h-56 w-56 rounded-full bg-cyan-400 blur-3xl"></div>
-          <div className="absolute bottom-0 left-1/3 h-40 w-40 rounded-full bg-blue-600 blur-3xl"></div>
-        </div>
-
-        <div className="relative mx-auto max-w-6xl">
-          <div className="grid items-center gap-x-12 gap-y-5 lg:grid-cols-[1.15fr_0.85fr]">
-            <div>
-              <p className="mb-3 inline-flex rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-blue-100 backdrop-blur-sm sm:text-sm">
-                UMOVEX Apartment Moving
-              </p>
-
-              <h1 className="mb-5 max-w-3xl text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
-                Apartment Movers in Orlando, FL You Can Trust
-              </h1>
-
-              <p className="mb-6 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">
-                UMOVEX provides affordable apartment moving services in Orlando, FL. Get 2 professional movers and a 22-foot truck for $150/hour, with a 2-hour minimum. We are licensed and insured, with no deposit or hidden fees. Our team handles stairs, elevators, packing, loading, unloading, and furniture protection.
-              </p>
-
-              <p className="mb-6 leading-relaxed text-white/80">
-                Stairs, elevators, tighter hallways, building access, and move-in
-                windows can make apartment moving more stressful. We help keep it
-                organized and manageable.
-              </p>
-            </div>
-            <CrewPortrait />
-            <div className="lg:col-start-1">
-              <div className="mb-8 flex flex-wrap gap-3">
-                <span className="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-medium text-white/90 backdrop-blur-sm">
-                  Apartment moving specialists
-                </span>
-                <span className="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-medium text-white/90 backdrop-blur-sm">
-                  5-star client reviews
-                </span>
-                <span className="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-medium text-white/90 backdrop-blur-sm">
-                  Flexible scheduling
-                </span>
-              </div>
-
-              <div className="my-6 w-full max-w-[412px]">
-                <div className={offerStyles.offer}>
-                  <MovingOffer />
-                </div>
-              </div>
-
+      <section className="relative isolate bg-slate-950 px-4 pb-12 pt-40 text-white sm:px-8 lg:pt-32">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div
+          className="absolute inset-0 scale-[1.08] bg-cover bg-[position:24%_center] bg-no-repeat lg:scale-[1.00] lg:bg-center"
+          style={{
+            backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.48)), url("/florida-crew-hero.webp")`,
+          }}
+        />
+      </div>
+        <div className="relative mx-auto grid max-w-7xl items-start gap-8 lg:grid-cols-[1.1fr_0.9fr_1fr]">
+          <div className={offerStyles.offer}>
+            <p className={offerStyles.badge}>UMOVEX Apartment Moving</p>
+            <h1 className={offerStyles.title}>Apartment Movers in Orlando, FL <span>You Can Trust</span></h1>
+            <p className={offerStyles.intro}>UMOVEX provides affordable apartment moving services in Orlando, FL. Get 2 professional movers and a 22-foot truck for $150/hour, with a 2-hour minimum. We are licensed and insured, with no deposit or hidden fees. Our team handles stairs, elevators, packing, loading, unloading, and furniture protection.</p>
+            <MovingOffer />
+            <div className="mt-4">
               <div className="flex flex-col gap-3 sm:flex-row">
                 <a
                   href="tel:+14075579119"
@@ -119,8 +90,12 @@ export default function ApartmentMoversOrlandoPage() {
                 </a>
               </div>
             </div>
-
-
+          </div>
+          <div className="order-3 w-full lg:order-none lg:self-center">
+            <ApartmentVideo><CrewPortrait /></ApartmentVideo>
+          </div>
+          <div className="order-2 mx-auto w-full max-w-lg text-slate-900 lg:order-none [&>#quote]:my-0 [&>#quote]:px-0">
+            <ContactForm />
           </div>
         </div>
       </section>
@@ -141,11 +116,12 @@ export default function ApartmentMoversOrlandoPage() {
             </p>
           </header>
 
-          <div className="grid gap-8 md:grid-cols-3">
+          <MovingWorkGallery />
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
             {apartmentChallenges.map((item, index) => (
               <article
                 key={item.title}
-                className="group rounded-3xl border border-gray-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+                className="group rounded-3xl border border-blue-100 bg-gradient-to-b from-white to-slate-50 p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
                 <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
                   <span className="text-xl">
@@ -164,7 +140,7 @@ export default function ApartmentMoversOrlandoPage() {
         </div>
       </section>
 
-      <section className="bg-slate-900 px-4 py-12 text-white sm:px-6 lg:px-8">
+      <section className="bg-gradient-to-br from-slate-950 to-blue-950 px-4 py-14 text-white sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-2">
             <div className="rounded-3xl border border-white/10 bg-white/10 p-6 shadow-2xl backdrop-blur-md sm:p-8">
               <div className="mb-5 flex items-center gap-2">
@@ -181,6 +157,9 @@ export default function ApartmentMoversOrlandoPage() {
 
 
 
+              <p className="mb-6 leading-relaxed text-white/85">Stairs, elevators, tighter hallways, building access, and move-in
+                windows can make apartment moving more stressful. We help keep it
+                organized and manageable.</p>
               <div className="grid gap-3 sm:grid-cols-2">
                 {apartmentHighlights.map((item) => (
                   <div
@@ -191,22 +170,25 @@ export default function ApartmentMoversOrlandoPage() {
                   </div>
                 ))}
               </div>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <span className="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-medium text-white/90 backdrop-blur-sm">
+                  Apartment moving specialists
+                </span>
+                <span className="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-medium text-white/90 backdrop-blur-sm">
+                  5-star client reviews
+                </span>
+                <span className="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-medium text-white/90 backdrop-blur-sm">
+                  Flexible scheduling
+                </span>
+              </div>
+
             </div>
           <WorkPhotos photos={['bed', 'wrap', 'truck']} />
         </div>
       </section>
 
-      <section className="bg-gray-50 px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1fr_0.9fr]">
-          <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-gray-100 sm:p-8">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-blue-600">
-              Why Choose UMOVEX
-            </p>
-            <h2 className="mb-5 text-3xl font-bold text-gray-900 sm:text-4xl">
-              Why Clients Choose Our Apartment Movers in Orlando
-            </h2>
-
-            <div className="space-y-4 text-gray-600">
+      <WhyChooseUsSection label="Why Choose UMOVEX" heading={<>Why Clients Choose Our Apartment Movers in <span>Orlando</span></>}>
+        <div className="space-y-4 text-gray-600">
               <p>
                 Apartment moving is different from a regular move because access,
                 timing, and space are usually more limited. That is why planning
@@ -222,7 +204,11 @@ export default function ApartmentMoversOrlandoPage() {
                 practical, organized help that makes moving day easier.
               </p>
             </div>
+      </WhyChooseUsSection>
 
+      <section className="bg-gray-50 px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1fr_0.9fr]">
+          <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-gray-100 sm:p-8">
             <div className="mt-8 rounded-2xl border border-blue-100 bg-blue-50 p-5">
               <h3 className="mb-2 text-lg font-semibold text-gray-900">
                 Need apartment moving help?
@@ -306,7 +292,7 @@ export default function ApartmentMoversOrlandoPage() {
         </div>
       </section>
       <ReviewsSection />
-      <div className="bg-slate-50 py-10"><ContactForm /></div>
+
     </main>
   );
 }
