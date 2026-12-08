@@ -49,13 +49,11 @@ const initialState: FormState = {
   emailError: "",
 };
 
-function formatPhone(value: string) {
-  const digits = value.replace(/\D/g, "").slice(0, 10);
-
-  if (digits.length === 0) return "";
-  if (digits.length < 4) return `(${digits}`;
-  if (digits.length < 7) return `(${digits.slice(0, 3)}) ${digits.slice(3)}`;
-  return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+function normalizePhone(value: string) {
+  // Accept a North American number, optionally prefixed with 1 or +1.
+  const compact = value.replace(/[\s().-]/g, "");
+  const match = /^(?:\+?1)?([2-9]\d{2})([2-9]\d{2})(\d{4})$/.exec(compact);
+  return match ? `(${match[1]}) ${match[2]}-${match[3]}` : "";
 }
 
 function sendLeadSubmitSuccessEvent(payload: {
@@ -100,19 +98,11 @@ export default function ContactForm() {
   ) => {
     const { name, value } = e.target;
 
-    if (name === "phoneNumber") {
-      setS((prev) => ({
-        ...prev,
-        phoneNumber: formatPhone(value),
-        phoneError: "",
-        error: "",
-      }));
-      return;
-    }
 
     setS((prev) => ({
       ...prev,
       [name]: value,
+      phoneError: name === "phoneNumber" ? "" : prev.phoneError,
       error: "",
       emailError: name === "email" ? "" : prev.emailError,
     }));
@@ -139,24 +129,24 @@ export default function ContactForm() {
 
     if (s.submitting) return;
 
-    const phoneDigits = s.phoneNumber.replace(/\D/g, "");
-    const email = s.email.trim();
+    const fields = new FormData(e.currentTarget);
+    const read = (key: string) => String(fields.get(key) ?? "").trim();
+    const fullName = read("fullName");
+    const rawPhone = read("phoneNumber");
+    const phone = normalizePhone(rawPhone);
+    const email = read("email");
 
     let phoneError = "";
     let emailError = "";
     let generalError = "";
 
-    if (!s.prefPhone && !s.prefEmail) {
-      generalError = "Please select at least one preferred contact method.";
-    }
+    if (!fullName) generalError = "Please enter your name.";
+    else if (!rawPhone && !email) generalError = "Enter a phone number or email so we can contact you.";
 
-    if (s.prefPhone && phoneDigits.length !== 10) {
-      phoneError = "Please enter a valid phone number.";
+    if (rawPhone && !phone) {
+      phoneError = "Enter a 10-digit US phone number, with or without +1.";
     }
-
-    if (s.prefEmail && (!email || !emailRegex.test(email))) {
-      emailError = "Please enter a valid email address.";
-    }
+    if (email && !emailRegex.test(email)) emailError = "Please enter a valid email address.";
 
     if (generalError || phoneError || emailError) {
       setS((prev) => ({
@@ -168,20 +158,21 @@ export default function ContactForm() {
       return;
     }
 
-    const preferredContact = [s.prefPhone ? "phone" : "", s.prefEmail ? "email" : ""]
-      .filter(Boolean)
-      .join(", ");
+    const methods = [];
+    if (phone && (!email || s.prefPhone)) methods.push("phone");
+    if (email && (!phone || s.prefEmail)) methods.push("email");
+    const preferredContact = methods.length ? methods.join(", ") : "phone, email";
 
     const formData = new URLSearchParams();
     formData.append("form-name", "contact");
-    formData.append("fullName", s.fullName.trim());
+    formData.append("fullName", fullName);
     formData.append("email", email);
-    formData.append("phoneNumber", s.phoneNumber);
-    formData.append("pickupAddress", s.pickupAddress.trim());
-    formData.append("dropoffAddress", s.dropoffAddress.trim());
-    formData.append("movingDate", s.movingDate);
-    formData.append("bedrooms", s.bedrooms);
-    formData.append("comments", s.comments.trim());
+    formData.append("phoneNumber", phone);
+    formData.append("pickupAddress", read("pickupAddress"));
+    formData.append("dropoffAddress", read("dropoffAddress"));
+    formData.append("movingDate", read("movingDate"));
+    formData.append("bedrooms", read("bedrooms"));
+    formData.append("comments", read("comments"));
     formData.append("preferredContact", preferredContact);
     formData.append("bot-field", "");
 
@@ -212,7 +203,7 @@ export default function ContactForm() {
           preferredContact,
           bedrooms: s.bedrooms,
           hasEmail: Boolean(email),
-          hasPhone: phoneDigits.length === 10,
+          hasPhone: Boolean(phone),
         });
 
         trackedSuccessRef.current = true;
@@ -285,6 +276,7 @@ export default function ContactForm() {
               Request a move
             </h2>
 
+            <p className="mb-4 text-center text-sm text-gray-600">Just your name and a phone number or email are required.</p>
             <form
               name="contact"
               method="POST"
@@ -301,6 +293,7 @@ export default function ContactForm() {
                 <input
                   type="text"
                   name="fullName"
+                  autoComplete="name"
                   placeholder="Name"
                   aria-label="Name"
                   required
@@ -324,7 +317,7 @@ export default function ContactForm() {
                   }`}
                 />
                 {s.emailError && (
-                  <p className="mt-1 text-sm text-red-600">{s.emailError}</p>
+                  <p role="alert" className="mt-1 text-sm text-red-600">{s.emailError}</p>
                 )}
               </div>
 
@@ -353,10 +346,9 @@ export default function ContactForm() {
                   type="text"
                   name="pickupAddress"
                   placeholder="Moving From (Address)" aria-label="Moving From (Address)"
-                  required
                   value={s.pickupAddress}
                   onChange={handleChange}
-                  autoComplete="street-address"
+                  autoComplete="section-pickup street-address"
                   className="w-full rounded-xl border border-gray-300 pl-9 pr-3 py-3 text-base outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 />
               </div>
@@ -367,10 +359,9 @@ export default function ContactForm() {
                   type="text"
                   name="dropoffAddress"
                   placeholder="Moving To (Address)" aria-label="Moving To (Address)"
-                  required
                   value={s.dropoffAddress}
                   onChange={handleChange}
-                  autoComplete="street-address"
+                  autoComplete="section-dropoff street-address"
                   className="w-full rounded-xl border border-gray-300 pl-9 pr-3 py-3 text-base outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 />
               </div>
@@ -380,14 +371,13 @@ export default function ContactForm() {
                   htmlFor="movingDate"
                   className="mb-1 block text-sm font-medium text-gray-600"
                 >
-                  <Calendar size={16} aria-hidden="true" className="mr-2 inline-block text-slate-500" />Preferred Moving Date
+                  <Calendar size={16} aria-hidden="true" className="mr-2 inline-block text-slate-500" />Moving date (leave blank if flexible)
                 </label>
                 <div className="relative">
                   <input
                     id="movingDate"
                     type="date"
                     name="movingDate"
-                    required
                     value={s.movingDate}
                     onChange={handleChange}
                     className="block w-full min-h-[52px] rounded-xl border border-gray-300 bg-white px-4 py-3 text-base text-gray-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
@@ -404,17 +394,16 @@ export default function ContactForm() {
                   htmlFor="bedrooms"
                   className="mb-1 block text-sm font-medium text-gray-600"
                 >
-                  <House size={16} aria-hidden="true" className="mr-2 inline-block text-slate-500" />Home Size
+                  <House size={16} aria-hidden="true" className="mr-2 inline-block text-slate-500" />Home size (optional)
                 </label>
                 <select
                   id="bedrooms"
                   name="bedrooms"
-                  required
                   value={s.bedrooms}
                   onChange={handleChange}
                   className="w-full min-h-[52px] rounded-xl border border-gray-300 bg-white px-4 py-3 text-base text-gray-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 >
-                  <option value="" disabled>
+                  <option value="">
                     Select home size
                   </option>
                   <option value="Studio">Studio</option>
@@ -438,6 +427,7 @@ export default function ContactForm() {
                 />
               </div>
 
+              {s.email.trim() && s.phoneNumber.trim() && (
               <div className="md:col-span-2 rounded-xl border border-gray-200 p-4">
                 <p className="mb-3 font-medium text-gray-800">
                   <Contact size={16} aria-hidden="true" className="mr-2 inline-block text-slate-500" />Preferred Contact Method
@@ -466,8 +456,10 @@ export default function ContactForm() {
                 </div>
               </div>
 
+              )}
+
               {s.error && (
-                <div className="md:col-span-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                <div role="alert" className="md:col-span-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                   {s.error}
                 </div>
               )}
