@@ -276,7 +276,6 @@ export default function ContactForm() {
               Request a move
             </h2>
 
-            <p className="mb-4 text-center text-sm text-gray-600">Just your name and a phone number or email are required.</p>
             <form
               name="contact"
               method="POST"
