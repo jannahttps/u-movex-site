@@ -13,7 +13,7 @@ import offerStyles from '../components/MovingOffer.module.css';
 export const metadata = serviceMetadata(
   '/apartment-movers-orlando',
   'Apartment Movers Orlando, FL | UMOVEX Moving Company',
-  'Affordable apartment movers in Orlando — $150/hour for 2 movers and a 22-foot truck. Licensed & insured. 2-hour minimum. No deposit or hidden fees.',
+  'Affordable apartment movers in Orlando — $150/hour for 2 movers and a 22-foot truck. 5-star rated. Licensed & insured. 2-hour minimum. No deposit or hidden fees. Call 407-557-9119',
 );
 
 const apartmentHighlights = [
