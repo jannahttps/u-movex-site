@@ -34,6 +34,21 @@ export default function Home() {
       <ServicesSection />
       <WhyChooseUsSection />
       <ReviewsSection />
+      <section id="service-areas" aria-labelledby="service-areas-heading" className="border-y border-blue-100 bg-slate-50 px-5 py-8 text-center sm:py-10">
+        <h2 id="service-areas-heading" className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Proudly Serving Orlando &amp; Surrounding Areas</h2>
+        <p className="mx-auto mt-2 max-w-2xl leading-relaxed text-slate-600">Looking for reliable movers near you? UMOVEX provides professional moving services throughout Orlando and nearby communities.</p>
+        <ul className="mt-4 flex flex-wrap justify-center gap-2">
+          {[
+            ['Downtown Orlando', '/movers-downtown-orlando-fl'],
+            ['Winter Park', '/movers-winter-park-fl'],
+            ['Dr. Phillips', '/movers-dr-phillips-fl'],
+          ].map(([name, href]) => (
+            <li key={href}>
+              <a href={href} className="inline-flex min-h-11 items-center rounded-full border border-blue-100 bg-white px-4 font-semibold text-blue-700 hover:border-blue-400 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-blue-600">{name}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
   );
 }

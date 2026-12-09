@@ -25,7 +25,7 @@ export default function HeroSection() {
             {/* LEFT */}
             <div className={`order-1 lg:self-start lg:pt-6 ${styles.offer}`}>
               <div className={styles.badge}><ShieldCheck size={16} aria-hidden="true" /> UMOVEX LICENSED LOCAL MOVING</div>
-              <h1 className={styles.title}>Movers in Orlando, FL<span>You Can Trust</span></h1>
+              <h1 className={styles.title}>Movers in Orlando, FL <span>You Can Trust</span></h1>
               <p className={styles.intro}>UMOVEX is an Orlando moving company. Local moves are $150/hour with two movers and a 22-foot truck. Two-hour minimum. No deposit or hidden fees.</p>
               <MovingOffer />
 
