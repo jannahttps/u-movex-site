@@ -6,6 +6,7 @@ import WhyChooseUsSection from './components/WhyChooseUsSection';
 import ReviewsSection from './components/ReviewsSection';
 
 export const metadata = {
+  other: { "business-profile-verification": "KIWo-j1O4haaAXyHSoRt240Fft-7JwA2K2j7gJStDRQ" },
   alternates: { canonical: "https://umovex.com/" },
   robots: { index: true, follow: true, "max-image-preview": "large" as const },
 };
